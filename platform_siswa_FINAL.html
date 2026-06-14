@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Platform Kepribadian — SMP Al Hikmah Surabaya</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:linear-gradient(135deg,#1a3a5c,#0d6b4e);min-height:100vh;color:#fff}
+.app{max-width:860px;margin:0 auto;padding:12px}
+.hdr{text-align:center;padding:16px 0 12px;border-bottom:1px solid rgba(255,255,255,.2);margin-bottom:14px}
+.hdr h1{font-size:20px;font-weight:700}
+.hdr p{font-size:12px;opacity:.8;margin-top:3px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.card{position:relative;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:14px;cursor:pointer;transition:.2s}
+.card:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.card h3{font-size:13px;font-weight:600;margin-bottom:4px}
+.card p{font-size:11px;opacity:.75}
+.badge{display:inline-block;background:rgba(255,255,255,.25);border-radius:20px;padding:2px 8px;font-size:10px;margin-bottom:6px}
+.done-stamp{position:absolute;top:8px;right:8px;background:rgba(0,200,100,.25);border:1px solid rgba(0,200,100,.5);color:#00e676;border-radius:20px;padding:2px 8px;font-size:10px;font-weight:600}
+.prog-txt{font-size:10px;opacity:.65;margin-top:3px}
+.back{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:5px 12px;border-radius:20px;cursor:pointer;font-size:12px;margin-bottom:12px}
+.back:hover{background:rgba(255,255,255,.25)}
+.tlist{display:flex;flex-direction:column;gap:7px}
+.titem{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:12px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.titem:hover{background:rgba(255,255,255,.2)}
+.titem h4{font-size:13px;font-weight:600}
+.titem p{font-size:11px;opacity:.72;margin-top:2px}
+.done-b{background:rgba(0,200,100,.2);border:1px solid rgba(0,200,100,.45);color:#00e676;border-radius:20px;padding:2px 9px;font-size:10px;font-weight:600;white-space:nowrap}
+.stitle{font-size:15px;font-weight:600;margin-bottom:10px}
+.idf{background:rgba(255,255,255,.1);border-radius:12px;padding:14px;margin-bottom:12px}
+.idf h3{font-size:14px;font-weight:600;margin-bottom:10px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:8px}
+.fg{display:flex;flex-direction:column;gap:3px}
+.fg label{font-size:11px;opacity:.8}
+.fg input,.fg select{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:7px 9px;border-radius:8px;font-size:12px;outline:none}
+.fg input::placeholder{color:rgba(255,255,255,.45)}
+.fg select option{background:#1a3a5c}
+.sbtn{background:linear-gradient(135deg,#f0a500,#e07b00);border:none;color:#fff;padding:9px 20px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:600;margin-top:7px;width:100%}
+.sbtn:hover{opacity:.9}
+.sbtn:disabled{opacity:.5;cursor:not-allowed}
+.qcard{background:rgba(255,255,255,.1);border-radius:12px;padding:14px;margin-bottom:11px}
+.qnum{font-size:11px;opacity:.58;margin-bottom:4px}
+.qtxt{font-size:13px;line-height:1.55;margin-bottom:11px;font-weight:500}
+.opts{display:flex;flex-direction:column;gap:5px}
+.obtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;padding:7px 11px;border-radius:8px;cursor:pointer;text-align:left;font-size:12px;transition:.14s}
+.obtn:hover{background:rgba(255,255,255,.2)}
+.obtn.sel{background:rgba(240,165,0,.38);border-color:#f0a500}
+.pbar{background:rgba(255,255,255,.14);border-radius:10px;height:5px;margin-bottom:7px;overflow:hidden}
+.pfill{background:linear-gradient(90deg,#f0a500,#e07b00);height:100%;border-radius:10px;transition:width .3s}
+.navb{display:flex;gap:9px;margin-top:10px}
+.nb{flex:1;padding:9px;border-radius:10px;cursor:pointer;font-size:12px;font-weight:600;border:none}
+.np{background:rgba(255,255,255,.15);color:#fff}
+.nn{background:linear-gradient(135deg,#f0a500,#e07b00);color:#fff}
+.nb:disabled{opacity:.38;cursor:not-allowed}
+.idsum{background:rgba(255,255,255,.07);border-radius:8px;padding:8px;margin-bottom:10px;font-size:11px;display:flex;flex-wrap:wrap;gap:6px}
+.idc{background:rgba(255,255,255,.11);padding:2px 8px;border-radius:20px}
+.shdr{display:flex;align-items:center;gap:7px;margin-bottom:12px}
+/* Pesan sukses kirim */
+.sukses-box{background:rgba(0,200,100,.15);border:2px solid rgba(0,200,100,.5);border-radius:16px;padding:28px 20px;text-align:center;margin:12px 0}
+.sukses-box .ico{font-size:52px;margin-bottom:12px}
+.sukses-box h2{font-size:18px;font-weight:700;margin-bottom:8px;color:#00e676}
+.sukses-box p{font-size:13px;opacity:.85;line-height:1.6;margin-bottom:6px}
+/* Loading spinner */
+.loading-box{background:rgba(255,255,255,.1);border-radius:16px;padding:28px 20px;text-align:center;margin:12px 0}
+.spinner{width:44px;height:44px;border:4px solid rgba(255,255,255,.2);border-top-color:#f0a500;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* Error box */
+.err-box{background:rgba(230,80,80,.15);border:2px solid rgba(230,80,80,.5);border-radius:16px;padding:20px;text-align:center;margin:12px 0}
+.err-box h3{color:#ff6b6b;margin-bottom:8px}
+.err-box p{font-size:12px;opacity:.8;margin-bottom:10px}
+/* Game */
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gc{background:rgba(255,255,255,.12);border-radius:12px;padding:14px;cursor:pointer;transition:.2s;border:1px solid rgba(255,255,255,.2)}
+.gc:hover{background:rgba(255,255,255,.2)}
+.gc .ico{font-size:26px;margin-bottom:6px}
+.gc h3{font-size:13px;font-weight:600}
+.gc p{font-size:11px;opacity:.68;margin-top:2px}
+.wdisp{font-size:28px;font-weight:700;letter-spacing:7px;text-align:center;padding:16px;background:rgba(255,255,255,.1);border-radius:12px;margin:10px 0;min-height:72px;display:flex;align-items:center;justify-content:center}
+.krow{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:7px}
+.kbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;width:34px;height:34px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600}
+.kbtn.kc{background:rgba(0,200,100,.38);border-color:#00c864}
+.kbtn.kw{background:rgba(200,50,50,.38);border-color:#c83232}
+.kbtn:disabled{opacity:.38;cursor:not-allowed}
+.hrow{display:flex;gap:5px;justify-content:center;margin:6px 0}
+.lvls{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.lvlb{padding:5px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.28);color:#fff;background:rgba(255,255,255,.09);cursor:pointer;font-size:11px}
+.lvlb.act{background:rgba(240,165,0,.38);border-color:#f0a500}
+.cbox{width:100%;height:84px;border-radius:12px;cursor:pointer;transition:transform .1s;border:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.cbox:hover{transform:scale(1.03)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}
+.tdisp{text-align:center;margin:10px 0;font-size:26px;font-weight:700}
+.abox{background:rgba(255,200,0,.18);border:1px solid rgba(255,200,0,.38);border-radius:8px;padding:9px 12px;margin:7px 0;font-size:12px}
+.sbox{background:rgba(0,200,100,.18);border:1px solid rgba(0,200,100,.38);border-radius:8px;padding:9px 12px;margin:7px 0;font-size:12px}
+.rc{background:rgba(255,255,255,.1);border-radius:12px;padding:14px;margin-bottom:12px}
+.rt{font-size:15px;font-weight:700;margin-bottom:7px}
+</style>
+</head>
+<body>
+<div class="app" id="root"></div>
+<script>
+function goMain(){go('main');}
+function goSB(){go('sB');}
+function goSA(){go('sA');}
+function goSC(){go('sC');}
+function goGames(){go('games');}
+
+
+// ============================================================
+// KONFIGURASI — GANTI URL INI SETELAH DEPLOY GAS
+// ============================================================
+var GAS_URL = 'https://script.google.com/macros/s/AKfycbwbUNoTD9H-sxGI1_IKFbV70RRAtUiwUzfc0QHBAPbVi7_uixLzRStgOPL_bFmNa0qoBQ/exec';
+// Contoh: 'https://script.google.com/macros/s/AKfycbxXXXXXX/exec'
+
+// ============================================================
+// STATE
+// ============================================================
+var S = {
+  screen: 'main',
+  currentTest: null,
+  identity: {},
+  answers: {},
+  qi: 0,
+  gs: {},
+  completed: {},
+  angketAspek: null,
+  angketAns: {}
+};
+
+var K7=['7A','7B','7C','7D','7E','7F','7G','7H','7I'];
+var K8=['8A','8B','8C','8D','8E','8F','8G','8H','8I'];
+var K9=['9A','9B','9C','9D','9E','9F','9G','9H','9I'];
+var AK=K7.concat(K8).concat(K9);
+var KK=K8.concat(K9);
+
+// ============================================================
+// ANGKET DATA (5 ASPEK x 30 ITEM)
+// ============================================================
+var AOPSI=['Sangat Tidak Setuju','Tidak Setuju','Ragu-ragu','Setuju','Sangat Setuju'];
+
+var ASPEK={
+pribadi:{id:'pribadi',label:'Aspek Pribadi',icon:'🧘',warna:'#9c27b0',
+sub:['Kemandirian & Tanggung Jawab','Pengendalian Emosi','Kesadaran Diri','Kejujuran & Integritas','Karakter & Moral'],
+soal:['Saya mampu menyelesaikan tugas sekolah tanpa harus selalu diingatkan orang lain','Saya bertanggung jawab atas kesalahan yang saya perbuat tanpa mencari-cari alasan','Saya mampu mengambil keputusan sendiri untuk hal-hal dalam kehidupan sehari-hari','Saya tidak mudah menyerah ketika menghadapi tugas atau tantangan yang sulit','Saya menggunakan waktu luang untuk kegiatan yang positif dan bermanfaat','Saya mampu mengontrol emosi ketika merasa marah, kecewa, atau frustrasi','Saya bisa menenangkan diri ketika berada dalam situasi yang sangat menekan','Saya tidak melampiaskan emosi dengan cara yang menyakiti orang lain','Saya bisa bersabar dan tidak mudah panik ketika menghadapi masalah','Saya menyadari bahwa emosi yang berlebihan dapat memengaruhi pengambilan keputusan saya','Saya menyadari kelebihan dan kekurangan yang saya miliki secara jujur','Saya memahami apa yang saya rasakan dan mengapa saya merasakannya','Saya merasa percaya diri dengan kemampuan dan potensi yang saya miliki','Saya tahu nilai-nilai apa yang penting bagi diri saya dalam menjalani kehidupan','Saya mampu merefleksikan perilaku saya dan berusaha untuk terus menjadi lebih baik','Saya jujur kepada guru dan orang tua meskipun berisiko mendapat teguran','Saya tidak pernah mencontek saat ulangan karena menghargai kejujuran akademik','Saya berani mengakui kesalahan di depan orang lain tanpa merasa malu berlebihan','Saya tidak menyebarkan informasi yang belum saya ketahui kebenarannya','Saya mampu menjaga komitmen dan menepati janji yang telah saya buat','Saya memiliki nilai-nilai moral yang menjadi pedoman dalam bertindak sehari-hari','Saya menghormati perbedaan pendapat orang lain dengan lapang dada','Saya tidak mudah terpengaruh oleh ajakan teman yang melanggar aturan atau norma','Saya merasa bahwa karakter yang baik lebih penting daripada sekadar penampilan luar','Saya menyadari bahwa setiap tindakan memiliki konsekuensi bagi diri sendiri dan orang lain','Saya merasa bahwa hidup saya memiliki tujuan dan makna yang jelas','Saya memiliki rasa syukur atas apa yang saya miliki saat ini','Saya berani menyatakan pendapat saya meskipun berbeda dari teman-teman','Saya merasa bertanggung jawab penuh atas masa depan saya sendiri','Saya memperlakukan semua orang dengan adil dan penuh rasa hormat']},
+sosial:{id:'sosial',label:'Aspek Sosial',icon:'🤝',warna:'#0070c0',
+sub:['Interaksi & Pertemanan','Penyesuaian di Sekolah','Hubungan Lawan Jenis','Mengatasi Tekanan Sebaya','Kepedulian Sosial'],
+soal:['Saya mudah bergaul dan menjalin pertemanan baru dengan teman-teman di sekolah','Saya mampu bekerja sama dalam kelompok tanpa menimbulkan konflik yang berarti','Saya memiliki setidaknya satu teman dekat yang bisa saya percaya sepenuhnya','Saya mampu mengungkapkan perasaan secara asertif tanpa menyakiti orang lain','Saya bisa menjadi pendengar yang baik ketika teman sedang membutuhkan curhat','Saya mematuhi peraturan dan tata tertib sekolah dengan penuh kesadaran diri','Saya merasa nyaman dan betah berada di lingkungan sekolah saya','Saya mampu menyesuaikan diri dengan budaya dan kebiasaan positif di sekolah','Saya menghormati guru dan staf sekolah dengan sikap sopan santun yang tulus','Saya aktif berpartisipasi dalam kegiatan sekolah seperti ekskul atau organisasi','Saya tahu cara menjaga hubungan yang sehat dan saling menghormati dengan lawan jenis','Saya tidak mudah terbawa perasaan yang mengganggu fokus dan prestasi belajar','Saya memahami batas-batas yang wajar dalam bergaul dengan teman lawan jenis','Saya mampu bersikap tegas menolak ajakan yang tidak sesuai norma dari lawan jenis','Saya sadar akan risiko pergaulan bebas dan aktif menjaga diri dari bahayanya','Saya mampu menolak dengan tegas ajakan teman untuk merokok atau menggunakan vape','Saya tidak pernah mengakses, menyimpan, atau menyebarkan konten pornografi','Saya berani melapor kepada guru jika melihat teman yang di-bully atau dianiaya','Saya tidak mudah terprovokasi untuk ikut dalam tawuran atau keributan antar pelajar','Saya tahu cara menyelesaikan konflik dengan teman secara damai dan dewasa','Saya memiliki rasa empati dan kepedulian nyata terhadap teman yang sedang kesulitan','Saya tidak menyebarkan gosip, fitnah, atau berita bohong tentang siapapun','Saya menghargai privasi dan batas personal orang lain tanpa melanggarnya','Saya tidak pernah terlibat dalam pemalakan, kekerasan, atau intimidasi di sekolah','Saya aktif menjaga kebersihan dan ketertiban lingkungan sekolah bersama teman','Saya mampu menerima kritik dan saran dari teman dengan sikap terbuka dan positif','Saya merasa diterima dan dihargai sebagaimana adanya oleh teman-teman di kelas','Saya bisa membantu teman yang mengalami kesulitan tanpa mengharap imbalan','Saya tidak mengikuti kelompok atau geng yang berperilaku negatif dan meresahkan','Saya mampu membangun komunikasi yang baik dengan orang tua tentang kehidupan sosial saya']},
+medsos:{id:'medsos',label:'Aspek Media Sosial',icon:'📱',warna:'#e07b00',
+sub:['Manajemen Waktu Gadget','Keamanan & Privasi Digital','Literasi Informasi','Dampak & Risiko Media Sosial','Produktivitas Digital'],
+soal:['Saya menetapkan batas waktu penggunaan gadget setiap hari dan berusaha mematuhinya','Saya tidak menggunakan gadget atau media sosial saat jam pelajaran berlangsung di kelas','Saya mampu menghentikan penggunaan gadget ketika sudah memasuki waktu tidur malam','Saya tidak merasa gelisah atau cemas ketika tidak bisa mengakses media sosial beberapa jam','Saya bisa memisahkan waktu online dengan waktu berkualitas bersama keluarga di rumah','Saya menjaga kerahasiaan data pribadi seperti password, alamat, dan nomor telepon di internet','Saya menggunakan fitur privasi di akun media sosial agar tidak semua orang bisa mengakses','Saya tidak pernah memberikan informasi pribadi kepada orang yang tidak dikenal secara online','Saya menyadari bahaya grooming yaitu pendekatan tidak sehat dari orang asing di internet','Saya tahu cara memblokir dan melaporkan akun yang mencurigakan atau mengganggu','Saya memeriksa kebenaran informasi terlebih dahulu sebelum membagikannya ke orang lain','Saya tidak mudah percaya pada berita atau konten yang belum jelas sumber dan faktanya','Saya mampu membedakan antara fakta, opini, dan hoaks yang beredar di media sosial','Saya menyadari bahwa tidak semua yang ditampilkan di media sosial mencerminkan kenyataan','Saya bisa bersikap kritis terhadap iklan, konten sponsor, dan tren viral di media sosial','Saya tidak pernah menjadi korban atau pelaku cyberbullying yaitu perundungan di dunia maya','Saya tidak pernah membuka, menyimpan, atau menyebarkan konten pornografi secara online','Saya tidak mudah terpengaruh oleh tekanan sosial dari berbagai tren di media sosial','Saya menyadari bahwa jejak digital yang ditinggalkan di internet bersifat permanen','Saya tidak merasa iri atau rendah diri setelah melihat postingan kehidupan orang lain','Saya menggunakan media sosial dan internet untuk hal-hal yang positif dan bermanfaat','Saya memanfaatkan internet untuk mencari referensi belajar dari sumber yang terpercaya','Saya mengikuti akun edukatif, inspiratif, dan bermanfaat di media sosial saya','Saya tidak terpengaruh untuk membeli sesuatu hanya karena tren atau iklan di media sosial','Saya menggunakan aplikasi produktivitas atau belajar di gadget yang saya miliki','Saya tidak berkomentar kasar, menghina, atau menyakiti siapapun secara online','Saya menyadari pentingnya menjaga reputasi digital yang positif untuk masa depan karir','Saya tahu cara melaporkan konten berbahaya atau tidak pantas kepada platform atau guru','Saya memanfaatkan media sosial untuk berkreasi dan mengembangkan potensi diri saya','Saya mampu mematikan notifikasi dan fokus belajar tanpa terganggu gadget saat belajar']},
+belajar:{id:'belajar',label:'Aspek Belajar',icon:'📚',warna:'#00b050',
+sub:['Gaya Belajar & Strategi','Motivasi Belajar','Manajemen Waktu','Kemandirian Belajar','Mengatasi Hambatan'],
+soal:['Saya mengetahui gaya belajar saya apakah visual, auditori, atau kinestetik dan menerapkannya','Saya menggunakan teknik mencatat yang efektif seperti mind map, diagram, atau rangkuman','Saya mampu berkonsentrasi penuh saat belajar tanpa terganggu oleh hal lain di sekitar saya','Saya memanfaatkan berbagai sumber belajar seperti buku, video edukatif, dan internet','Saya aktif bertanya kepada guru atau teman ketika ada materi yang belum saya pahami','Saya termotivasi belajar karena ingin meraih cita-cita dan masa depan yang lebih baik','Saya belajar secara rutin setiap hari, tidak hanya saat menjelang ujian atau ada tugas','Saya memiliki target nilai atau prestasi yang ingin saya capai setiap semesternya','Saya tidak merasa malas belajar meski tidak ada tugas atau ulangan yang mendekat','Saya merasa senang dan antusias ketika berhasil memahami materi pelajaran yang sulit','Saya memiliki jadwal belajar yang rutin dan berusaha mematuhinya setiap harinya','Saya mengerjakan tugas sekolah jauh sebelum batas waktu pengumpulan tanpa menunda','Saya mampu membagi waktu antara belajar, bermain, istirahat, dan kegiatan lain secara seimbang','Saya mengulang materi pelajaran yang sudah diajarkan di rumah pada hari yang sama','Saya memprioritaskan mata pelajaran yang paling sulit dan membutuhkan perhatian lebih','Saya mampu belajar secara mandiri tanpa harus selalu dibimbing atau diawasi orang lain','Saya mengulang dan mereview catatan pelajaran sebelum tidur untuk memperkuat ingatan','Saya memanfaatkan waktu istirahat di sekolah untuk mengulang pelajaran yang telah diajarkan','Saya berani mempresentasikan hasil belajar di depan kelas dengan penuh percaya diri','Saya belajar dari kesalahan dan mencari cara yang lebih baik setelah mengalami kegagalan','Saya mampu mengidentifikasi dengan tepat mata pelajaran mana yang menjadi kelemahan saya','Saya aktif berdiskusi dengan teman untuk bersama-sama memahami materi yang sulit','Saya menjaga kondisi fisik dengan tidur cukup dan makan teratur agar bisa belajar optimal','Saya mencari solusi secara mandiri ketika mengalami hambatan atau kesulitan dalam belajar','Saya tidak mudah menyerah ketika menghadapi soal atau materi pelajaran yang sangat sulit','Saya memiliki strategi khusus dalam menghadapi ujian seperti latihan soal dan simulasi tes','Saya mampu mengelola rasa bosan atau jenuh saat belajar pelajaran yang tidak saya sukai','Saya memanfaatkan perpustakaan dan fasilitas belajar yang tersedia di sekolah secara optimal','Saya merasa bahwa belajar adalah investasi berharga untuk masa depan bukan sekadar kewajiban','Saya mampu menetapkan prioritas belajar berdasarkan tingkat kepentingan dan urgensinya']},
+karir:{id:'karir',label:'Aspek Karir & Masa Depan',icon:'🚀',warna:'#f0a500',
+sub:['Pemahaman Bakat & Minat','Wawasan Studi Lanjut','Eksplorasi & Informasi Karir','Perencanaan & Kesiapan','Optimisme & Visi Masa Depan'],
+soal:['Saya sudah mengetahui bakat atau kemampuan khusus yang saya miliki secara meyakinkan','Saya mengetahui dengan jelas bidang atau kegiatan apa yang paling membuat saya bersemangat','Saya memahami perbedaan antara bakat, minat, dan kemampuan dalam konteks pemilihan karir','Saya telah mengikuti kegiatan atau ekskul yang mendukung pengembangan bakat yang saya miliki','Saya aktif mencari cara untuk menggali dan mengembangkan bakat yang ada dalam diri saya','Saya mengetahui perbedaan antara SMA, SMK, dan Madrasah Aliyah sebagai pilihan studi lanjut','Saya memahami jurusan-jurusan yang tersedia di SMA seperti IPA, IPS, Bahasa beserta perbedaannya','Saya mengetahui program keahlian yang tersedia di SMK yang sesuai bidang minat saya','Saya sudah memiliki gambaran tentang sekolah lanjutan mana yang ingin saya masuki setelah SMP','Saya mengetahui persyaratan dan proses seleksi masuk ke sekolah lanjutan pilihan saya','Saya aktif mencari informasi tentang profesi dan karir yang berkaitan dengan minat saya','Saya mengetahui mata pelajaran apa yang harus dikuasai untuk meraih cita-cita yang saya impikan','Saya sudah memiliki gambaran tentang cita-cita atau profesi yang ingin dicapai di masa depan','Saya pernah mencari tahu atau berkonsultasi tentang dunia kerja di bidang yang saya minati','Saya memahami pengaruh kemajuan teknologi terhadap profesi-profesi yang ada di masa depan','Saya telah mendiskusikan pilihan sekolah lanjutan bersama orang tua saya secara serius','Saya memiliki rencana konkret dan langkah nyata untuk meraih cita-cita yang saya inginkan','Saya mengetahui pentingnya nilai akademik dalam menentukan pilihan sekolah lanjutan yang tepat','Saya menyadari bahwa soft skill kepemimpinan, komunikasi, dan kerja sama juga penting untuk karir','Saya mempersiapkan diri dengan belajar lebih giat demi memasuki sekolah lanjutan impian saya','Saya percaya bahwa saya mampu meraih cita-cita yang saya impikan jika berusaha sungguh-sungguh','Saya tidak mudah putus asa ketika menghadapi kegagalan dalam perjalanan meraih impian saya','Saya menyadari bahwa setiap orang memiliki potensi untuk sukses dengan caranya masing-masing','Saya terbuka untuk mempelajari bidang baru yang mungkin belum pernah saya coba sebelumnya','Saya memiliki tokoh inspiratif yang berhasil di bidang yang saya minati sebagai panutan hidup','Saya menyadari bahwa persiapan matang sejak SMP sangat menentukan keberhasilan di masa depan','Saya merasa optimis dan siap menghadapi tantangan di sekolah lanjutan yang akan saya pilih','Saya meyakini bahwa kerja keras, ketekunan, dan integritas adalah kunci utama kesuksesan','Saya memiliki visi dan gambaran jelas tentang kehidupan yang ingin saya jalani di masa depan','Saya bersemangat dan antusias dalam menyambut masa depan yang penuh dengan peluang dan harapan']}
+};
+
+// ============================================================
+// TES A (SDQ & RSES) — hanya soal, tidak ada hasil analisis
+// ============================================================
+var TESTS={
+sdq:{id:'sdq',name:'SDQ (Strengths & Difficulties)',desc:'30 soal · Goodman (1997)',kelas:AK,
+opsi:['Tidak Benar','Agak Benar','Benar'],
+soal:['Aku berusaha bersikap baik kepada orang lain dan peduli perasaan mereka','Aku tidak bisa tenang, sering bergerak aktif atau gelisah','Aku sering sakit kepala, sakit perut, atau sakit lainnya','Aku senang berbagi dengan teman-teman','Aku sering marah-marah dan mudah hilang kesabaran','Aku biasanya menyendiri dan lebih suka bermain sendiri','Aku biasanya penurut dan melakukan apa yang diinginkan orang dewasa','Aku banyak khawatir tentang berbagai hal','Aku membantu kalau ada seseorang yang terluka atau tidak enak badan','Aku terus-menerus bergerak dan tidak bisa diam lama','Aku mempunyai satu teman baik atau lebih','Aku sering berkelahi atau memaksa orang lain melakukan yang aku inginkan','Aku sering merasa sedih, murung, atau mau menangis','Pada umumnya orang-orang seusiaku menyukaiku','Perhatianku mudah teralihkan dan sulit berkonsentrasi','Aku merasa gugup dalam situasi baru dan mudah kehilangan percaya diri','Aku bersikap baik terhadap anak-anak yang lebih muda','Aku sering dituduh berbohong atau berbuat curang','Aku sering diganggu atau dipermainkan oleh orang lain','Aku sering menawarkan bantuan kepada orang tua, guru, atau anak lain','Aku berpikir dulu sebelum melakukan sesuatu','Aku mengambil barang yang bukan milikku','Aku lebih mudah bergaul dengan orang dewasa dibanding teman seusiaku','Aku memiliki banyak ketakutan dan mudah merasa takut','Aku menyelesaikan pekerjaan atau tugas sampai selesai','Aku mudah bergaul dengan teman sebaya','Aku biasanya berpikir sebelum bertindak','Aku mudah bosan ketika mengerjakan sesuatu yang berulang','Terkadang aku merasa kesepian meskipun ada orang di sekitarku','Aku merasa bahagia dengan keseharianku di sekolah'],
+subscales:{'Gejala Emosional':[2,7,12,15,23],'Masalah Perilaku':[4,11,17,21,25],'Hiperaktivitas':[1,9,14,24,27],'Masalah Teman Sebaya':[5,10,18,22,28],'Perilaku Prososial':[0,3,8,16,19]},
+scoring:function(a){var sub={},tot=0;for(var k in this.subscales){var s=0;this.subscales[k].forEach(function(i){s+=(a[i]||0);});sub[k]=s;if(k!=='Perilaku Prososial')tot+=s;}sub['Total Kesulitan']=tot;return sub;},
+kategori:function(sc){var t=sc['Total Kesulitan'];if(t<=15)return'Normal';if(t<=19)return'Borderline';return'Abnormal';}},
+rses:{id:'rses',name:'RSES (Rosenberg Self-Esteem Scale)',desc:'30 soal · Rosenberg (1965)',kelas:AK,
+opsi:['Sangat Tidak Setuju','Tidak Setuju','Setuju','Sangat Setuju'],
+soal:['Secara keseluruhan, aku merasa puas dengan diri sendiri','Kadang-kadang aku merasa tidak ada yang baik dalam diriku','Aku merasa memiliki banyak kelebihan yang bagus','Aku mampu melakukan sesuatu sebaik orang kebanyakan','Aku merasa tidak punya banyak hal yang bisa dibanggakan','Aku merasa tidak berguna di saat-saat tertentu','Aku merasa bahwa aku adalah orang yang berharga','Aku harap aku bisa lebih menghargai diri sendiri','Secara keseluruhan, aku merasa bahwa aku adalah orang yang gagal','Aku memiliki sikap positif terhadap diri sendiri','Aku merasa nyaman menjadi diri sendiri','Aku suka dengan cara aku menyelesaikan masalah','Aku percaya diri ketika berhadapan dengan orang baru','Aku merasa orang lain menghargai pendapatku','Aku bangga dengan pencapaian yang sudah aku raih','Aku sering merasa malu dengan diri sendiri','Aku merasa orang lain lebih beruntung dibandingkan aku','Aku yakin bisa mencapai tujuan yang aku inginkan','Aku menerima kekurangan dalam diriku dengan lapang dada','Aku merasa disukai oleh teman-temanku','Aku berani mengungkapkan pendapatku di depan orang banyak','Aku merasa cukup dihargai di lingkungan sekolah','Aku tidak takut mencoba hal-hal baru','Aku merasa punya kontrol atas hidupku','Aku merasa bahagia menjadi diriku sendiri','Aku tidak mudah putus asa ketika menghadapi kegagalan','Aku merasa teman-temanku bisa mengandalkan aku','Aku merasa hidup aku berarti dan punya tujuan','Aku merasa mampu menghadapi tantangan dalam hidupku','Aku merasa dicintai oleh keluargaku'],
+reversed:[1,4,5,7,8,15,16],
+scoring:function(a){var t=0;for(var i=0;i<30;i++){var v=a[i]||0;if(this.reversed.indexOf(i)>=0)v=3-v;t+=v;}return{total:t};},
+kategori:function(sc){var t=sc.total;if(t<=29)return'Harga Diri Rendah';if(t<=59)return'Harga Diri Sedang';return'Harga Diri Tinggi';}}
+};
+
+
+var MBTI_DESC={INTJ:'Arsitek — Strategis, mandiri, visioner',INTP:'Logikus — Inovatif, analitis, penuh ide',ENTJ:'Komandan — Pemimpin tegas dan efisien',ENTP:'Pendebat — Ide baru, fleksibel, suka tantangan',INFJ:'Advokat — Idealis, berempati, bermakna',INFP:'Mediator — Kreatif, empati, setia pada nilai',ENFJ:'Protagonis — Karismatik, empati, inspiratif',ENFP:'Aktivis — Antusias, kreatif, penuh semangat',ISTJ:'Logistik — Andal, teliti, suka ketertiban',ISFJ:'Pembela — Hangat, peduli, setia',ESTJ:'Eksekutif — Terorganisir, tegas, suka memimpin',ESFJ:'Konsul — Ramah, peduli, kooperatif',ISTP:'Virtuoso — Praktis, logis, suka eksplorasi',ISFP:'Petualang — Fleksibel, artistik, peka',ESTP:'Pengusaha — Energik, percaya diri, action-oriented',ESFP:'Penghibur — Spontan, energik, suka bersenang-senang'};
+var MBTI_KARIR={INTJ:['Ilmuwan','Arsitek','Programmer'],INTP:['Peneliti','Matematikawan','Insinyur'],ENTJ:['CEO','Pengacara','Konsultan'],ENTP:['Entrepreneur','Jurnalis','Inovator'],INFJ:['Psikolog','Penulis','Konselor'],INFP:['Penulis Kreatif','Seniman','Terapis'],ENFJ:['Guru','Pelatih','Pemimpin Komunitas'],ENFP:['Jurnalis','Aktor','Public Speaker'],ISTJ:['Akuntan','Hakim','Manajer Proyek'],ISFJ:['Perawat','Guru','Konselor'],ESTJ:['Manajer','Militer','Eksekutif'],ESFJ:['Dokter','Guru','HRD'],ISTP:['Teknisi','Pilot','Insinyur'],ISFP:['Desainer','Fotografer','Musisi'],ESTP:['Sales','Atlet','Pengusaha'],ESFP:['Artis','Pelatih Olahraga','Guru PJOK']};
+TESTS.bigfive={id:'bigfive',name:'Big Five Personality (OCEAN)',desc:'30 soal · Costa & McCrae (1992)',kelas:KK,
+opsi:['Sangat Tidak Setuju','Tidak Setuju','Setuju','Sangat Setuju'],
+soal:['Aku senang bertemu orang-orang baru dan bergaul dengan banyak orang','Aku suka jadi pusat perhatian dalam sebuah kelompok','Aku mudah mengobrol dan nyaman berbicara dengan siapa saja','Aku lebih suka ada di keramaian daripada sendirian','Aku penuh semangat dan energi dalam beraktivitas','Aku suka mencoba hal-hal baru dan berbeda','Aku tertarik pada seni, musik, atau sastra','Aku suka berimajinasi dan berpikir tentang ide-ide unik','Aku ingin tahu tentang banyak hal yang berbeda-beda','Aku suka membahas pertanyaan-pertanyaan yang dalam','Aku mudah berempati dan peduli dengan perasaan orang lain','Aku suka menolong orang yang kesusahan','Aku menghindari konflik dan lebih suka damai','Aku bisa dipercaya dan selalu menepati janji','Aku memaafkan orang yang berbuat salah padaku','Aku mengerjakan tugas sampai tuntas sebelum pindah ke hal lain','Aku menyukai keteraturan dan rencana yang terorganisir','Aku berhati-hati dan tidak tergesa-gesa dalam mengambil keputusan','Aku selalu hadir tepat waktu dan menghormati aturan','Aku bekerja keras dan tekun untuk mencapai tujuanku','Aku mudah merasa cemas dan khawatir','Aku sering merasa sedih atau murung','Aku mudah tersinggung dan sensitif','Aku cepat panik ketika menghadapi tekanan','Suasana hatiku sering berubah-ubah','Aku lebih suka ketenangan daripada keramaian','Aku tidak terlalu tertarik pada hal-hal artistik','Aku kadang bersikap kritis dan tidak sabaran','Aku terkadang meninggalkan tugas yang belum selesai','Aku merasa tenang dan jarang merasa cemas'],
+subscales:{'Extraversion':[0,1,2,3,4],'Openness':[5,6,7,8,9],'Agreeableness':[10,11,12,13,14],'Conscientiousness':[15,16,17,18,19],'Neuroticism':[20,21,22,23,24]},
+reversed:[25,26,27,28,29],
+scoring:function(a){var sub={},rev=this.reversed;for(var k in this.subscales){var s=0;this.subscales[k].forEach(function(i){var v=rev.indexOf(i)>=0?4-(a[i]||0):(a[i]||0);s+=v;});sub[k]=s;}return sub;},
+kategori:function(sc){return'Profil Big Five';}};
+TESTS.mbti={id:'mbti',name:'MBTI Adaptasi Remaja',desc:'30 soal · Myers-Briggs / Jung',kelas:KK,
+opsi:['Lebih ke A','Sedikit ke A','Sedikit ke B','Lebih ke B'],
+soal:['A: Bergaul ramai-ramai | B: Waktu sendiri','A: Mengajak bicara duluan | B: Menunggu orang bicara','A: Jadi pusat perhatian | B: Nyaman di belakang layar','A: Banyak teman | B: Sedikit teman tapi sangat dekat','A: Suka acara sosial | B: Suka kumpul kecil','A: Percaya fakta nyata | B: Percaya intuisi','A: Rutinitas jelas | B: Suka variasi','A: Fokus pada detail | B: Fokus pada gambaran besar','A: Suka hal yang terbukti | B: Suka mencoba cara baru','A: Hidup di masa kini | B: Sering berimajinasi masa depan','A: Keputusan berdasar logika | B: Keputusan berdasar perasaan','A: Kritik jujur | B: Menjaga harmoni','A: Bisa bersikap tegas | B: Sulit berkata tidak','A: Menilai berdasar standar objektif | B: Mempertimbangkan perasaan orang','A: Mementingkan keadilan | B: Mementingkan belas kasihan','A: Suka hidup terencana | B: Suka hidup fleksibel','A: Suka membuat keputusan | B: Suka biarkan pilihan terbuka','A: Suka jadwal jelas | B: Berjalan mengikuti situasi','A: Nyaman kalau sudah ada rencana | B: Nyaman dengan spontanitas','A: Suka keteraturan | B: Suka kejutan','A: Belajar dari pengalaman | B: Belajar dari membaca dan refleksi','A: Mudah beradaptasi | B: Butuh waktu beradaptasi','A: Suka debat seru | B: Tidak suka konflik','A: Suka kerja kelompok | B: Suka kerja mandiri','A: Sering bicara sambil berpikir | B: Berpikir sebelum bicara','A: Tertarik hal konkret | B: Tertarik hal abstrak','A: Belajar dengan praktik | B: Belajar dengan membaca dulu','A: Mengambil keputusan cepat | B: Butuh pertimbangan panjang','A: Suka tugas yang jelas | B: Suka kebebasan kreatif','A: Mudah menyimpulkan | B: Tetap ingin mengeksplorasi'],
+scoring:function(a){var EI=[0,1,2,3,4,19,24],SN=[5,6,7,8,9,25,26],TF=[10,11,12,13,14,21,22],JP=[15,16,17,18,27,28,29];function calc(idx){var v=0;idx.forEach(function(i){v+=(a[i]||1);});return v/idx.length;}var e=calc(EI),s=calc(SN),t=calc(TF),j=calc(JP);return{E:e,S:s,T:t,J:j,type:(e<=1.5?'E':'I')+(s<=1.5?'S':'N')+(t<=1.5?'T':'F')+(j<=1.5?'J':'P')};},
+kategori:function(sc){return sc.type;}};
+
+var SECS={A:['sdq','rses'],B:['bigfive','mbti'],C:['pribadi','sosial','medsos','belajar','karir']};
+function isDone(id){return !!S.completed[id];}
+function secProg(sec){var ids=SECS[sec]||[];var done=ids.filter(function(id){return isDone(id);}).length;return{done:done,total:ids.length};}
+function today(){return new Date().toISOString().split('T')[0];}
+function kelasOpts(kelas){return kelas.map(function(k){return '<option value="'+k+'">'+k+'</option>';}).join('');}
+function go(sc){S.screen=sc;render();}
+
+function hitungUsia(){
+  var l=document.getElementById('ftl').value,p=document.getElementById('ftp').value||today();
+  if(!l)return;
+  var d=new Date(l),rf=new Date(p);
+  var y=rf.getFullYear()-d.getFullYear();
+  var m=rf.getMonth()-d.getMonth();
+  if(m<0||(m===0&&rf.getDate()<d.getDate()))y--;
+  document.getElementById('fus').value=y+' tahun';
+}
+function getIdf(){
+  var nm=document.getElementById('fnm').value.trim();
+  var kl=document.getElementById('fkl').value;
+  var jk=document.getElementById('fjk').value;
+  var tl=document.getElementById('ftl').value;
+  if(!nm||!kl||!jk||!tl){alert('Mohon lengkapi semua identitas!');return null;}
+  return{nama:nm,panggil:document.getElementById('fpg').value||nm,kelas:kl,tgl_pel:document.getElementById('ftp').value,tgl_lahir:tl,usia:document.getElementById('fus').value,jk:jk};
+}
+function idfForm(title,kelas){
+  return '<div class="idf"><h3>📋 Identitas — '+title+'</h3>'+
+    '<div class="frow"><div class="fg"><label>Tanggal Pelaksanaan</label><input type="date" id="ftp" value="'+today()+'"/></div><div class="fg"><label>Kelas</label><select id="fkl"><option value="">-- Pilih --</option>'+kelasOpts(kelas)+'</select></div></div>'+
+    '<div class="frow"><div class="fg"><label>Nama Lengkap</label><input type="text" id="fnm" placeholder="Nama lengkap"/></div><div class="fg"><label>Nama Panggilan</label><input type="text" id="fpg" placeholder="Panggilan"/></div></div>'+
+    '<div class="frow"><div class="fg"><label>Tanggal Lahir</label><input type="date" id="ftl" onchange="hitungUsia()"/></div><div class="fg"><label>Usia (otomatis)</label><input type="text" id="fus" placeholder="Otomatis" readonly/></div></div>'+
+    '<div class="fg" style="margin-bottom:11px"><label>Jenis Kelamin</label><select id="fjk"><option value="">-- Pilih --</option><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select></div>'+
+    '<button class="sbtn" onclick="beginAksi()">Mulai ▶</button></div>';
+}
+
+// ============================================================
+// RENDER ENGINE
+// ============================================================
+function render(){
+  var r=document.getElementById('root');
+  if(!r)return;
+  var h='',sc=S.screen;
+  if(sc==='main')h=rMain();
+  else if(sc==='sA')h=rSecA();
+  else if(sc==='sB')h=rSecB();
+  else if(sc==='sC')h=rSecC();
+  else if(sc==='result')h=rResult();
+  else if(sc==='idf')h=rIdf();
+  else if(sc==='test')h=rTest();
+  else if(sc==='sending')h=rSending();
+  else if(sc==='sukses')h=rSukses();
+  else if(sc==='error')h=rError();
+  else if(sc==='aidf')h=rAIdf();
+  else if(sc==='atest')h=rATest();
+  else if(sc==='asending')h=rSending();
+  else if(sc==='asukses')h=rSukses();
+  else if(sc==='aerror')h=rError();
+  else if(sc==='games')h=rGames();
+  else if(sc==='word')h=rWord();
+  else if(sc==='color')h=rColor();
+  r.innerHTML=h;
+}
+
+function rMain(){
+  var pA=secProg('A'),pB=secProg('B'),pC=secProg('C');
+  return '<div class="hdr"><h1>🧠 Platform Kepribadian</h1><p>SMP Al Hikmah Surabaya</p></div>'+
+    '<div class="grid2">'+
+    '<div class="card" onclick="go(&quot;sA&quot;)">'+(pA.done===pA.total?'<div class="done-stamp">✅ Selesai</div>':'')+
+    '<div class="badge">Bagian A</div><h3>🔍 Deteksi Diri</h3><p>SDQ & RSES</p><div class="prog-txt">'+pA.done+'/'+pA.total+' selesai</div></div>'+
+    '<div class="card" onclick="go(&quot;sB&quot;)">'+(pB.done===pB.total?'<div class="done-stamp">✅ Selesai</div>':'')+
+    '<div class="badge">Bagian B</div><h3>🏆 Bimbingan Karir</h3><p>Big Five & MBTI · Kelas 8–9</p><div class="prog-txt">'+pB.done+'/'+pB.total+' selesai</div></div>'+
+    '<div class="card" onclick="go(&quot;sC&quot;)">'+(pC.done===pC.total?'<div class="done-stamp">✅ Selesai</div>':'')+
+    '<div class="badge">Bagian C</div><h3>📋 Angket Kebutuhan</h3><p>5 Aspek · 30 item per aspek</p><div class="prog-txt">'+pC.done+'/'+pC.total+' selesai</div></div>'+
+    '<div class="card" onclick="go(&quot;games&quot;)"><div class="badge">🎮</div><h3>Permainan Edukatif</h3><p>Tebak Kata & Tekan Cepat Warna</p></div>'+
+    '</div><div style="text-align:center;font-size:10px;opacity:.45;padding-bottom:8px">v10.0 · SMP Al Hikmah Surabaya</div>';
+}
+
+function rSecA(){
+  var info={sdq:{n:'SDQ (Strengths & Difficulties)',d:'30 soal · Goodman (1997)'},rses:{n:'RSES (Rosenberg Self-Esteem)',d:'30 soal · Rosenberg (1965)'}};
+  var h='<button class="back" onclick="go(&quot;main&quot;)">← Beranda</button>'+
+    '<div class="shdr"><div style="font-size:18px">🔍</div><h2 class="stitle" style="margin-bottom:0">Bagian A: Deteksi Diri</h2></div><div class="tlist">';
+  SECS.A.forEach(function(id){var i=info[id];var done=isDone(id);
+    h+='<div class="titem" onclick="startTest(\''+id+'\')"><div><h4>'+i.n+'</h4><p>'+i.d+'</p></div>'+(done?'<span class="done-b">✅ Selesai</span>':'')+'</div>';
+  });
+  return h+'</div>';
+}
+function rSecC(){
+  var h='<button class="back" onclick="go(&quot;main&quot;)">← Beranda</button>'+
+    '<div class="shdr"><div style="font-size:18px">📋</div><h2 class="stitle" style="margin-bottom:0">Bagian C: Angket Kebutuhan Siswa</h2></div>'+
+    '<p style="font-size:11px;opacity:.72;margin-bottom:11px">5 aspek · 30 pernyataan per aspek · Skala 1–5</p><div class="tlist">';
+  var aspekList=Object.values(ASPEK);
+  aspekList.forEach(function(a){var done=isDone(a.id);
+    h+='<div class="titem" onclick="startAngket(\''+a.id+'\')"><div><h4>'+a.icon+' '+a.label+'</h4><p>'+a.sub.join(' · ')+'</p></div>'+(done?'<span class="done-b">✅ Selesai</span>':'')+'</div>';
+  });
+  return h+'</div>';
+}
+
+
+function rSecB(){
+  var infoB={
+    bigfive:{n:'Big Five Personality (OCEAN)',d:'30 soal · Costa & McCrae · Kelas 8-9'},
+    mbti:{n:'MBTI Adaptasi Remaja',d:'30 soal · Myers-Briggs / Jung · Kelas 8-9'}
+  };
+  var rows='';
+  SECS.B.forEach(function(id){
+    var i=infoB[id];
+    var done=isDone(id);
+    var doneHtml=done?'<span class="done-b">&#10003; Selesai</span>':'';
+    rows+='<div class="titem" data-testid="'+id+'"><div><h4>'+i.n+'</h4><p>'+i.d+'</p></div>'+doneHtml+'</div>';
+  });
+  setTimeout(function(){
+    var items=document.querySelectorAll('[data-testid]');
+    for(var i=0;i<items.length;i++){
+      (function(el){el.onclick=function(){startTest(el.getAttribute('data-testid'));};})(items[i]);
+    }
+  },50);
+  return '<button class="back" onclick="go(\'main\')">&#8592; Beranda</button>'+
+    '<div class="shdr"><div style="font-size:18px">&#127942;</div>'+
+    '<h2 class="stitle" style="margin-bottom:0">Bagian B: Bimbingan Karir &amp; Pengembangan Diri</h2></div>'+
+    '<p style="font-size:11px;opacity:.72;margin-bottom:11px;line-height:1.5">Khusus Kelas 8 &amp; 9 &middot; Hasil analisis langsung terlihat &middot; Data juga terkirim ke Guru BK</p>'+
+    '<div class="tlist">'+rows+'</div>';
+}
+function startTest(id){S.currentTest=id;S.answers={};S.qi=0;S.identity={};go('idf');}
+function startAngket(id){S.angketAspek=id;S.angketAns={};S.qi=0;S.identity={};go('aidf');}
+
+function rIdf(){
+  var t=TESTS[S.currentTest];
+  var backTo=SECS.B.indexOf(S.currentTest)>=0?'sB':'sA';
+  return '<button class="back" onclick="go(\''+backTo+'\')">← Kembali</button>'+idfForm(t.name,t.kelas);
+}
+function rAIdf(){
+  var a=ASPEK[S.angketAspek];
+  return '<button class="back" onclick="go(&quot;sC&quot;)">← Kembali</button>'+idfForm(a.icon+' '+a.label,AK);
+}
+
+function beginAksi(){
+  var idf=getIdf();if(!idf)return;
+  S.identity=idf;S.qi=0;
+  if(S.screen==='idf')go('test');
+  else go('atest');
+}
+
+// ============================================================
+// TEST ENGINE (Bagian A)
+// ============================================================
+function rTest(){
+  var t=TESTS[S.currentTest],q=t.soal[S.qi],ans=S.answers[S.qi],prog=Math.round((S.qi/30)*100);
+  var opts=t.opsi.map(function(o,i){return '<button class="obtn'+(ans===i?' sel':'')+'" onclick="selA('+i+')">'+i+'. '+o+'</button>';}).join('');
+  return '<button class="back" onclick="go(&quot;idf&quot;)">← Identitas</button>'+
+    '<div class="idsum"><span class="idc">📛 '+S.identity.nama+'</span><span class="idc">🏫 '+S.identity.kelas+'</span><span class="idc">'+S.identity.usia+'</span></div>'+
+    '<div class="pbar"><div class="pfill" style="width:'+prog+'%"></div></div>'+
+    '<div style="font-size:11px;opacity:.58;margin-bottom:8px;text-align:right">Soal '+(S.qi+1)+' dari 30</div>'+
+    '<div class="qcard"><div class="qnum">Pernyataan '+(S.qi+1)+'</div><div class="qtxt">'+q+'</div>'+
+    '<div class="opts">'+opts+'</div></div>'+
+    '<div class="navb"><button class="nb np" '+(S.qi===0?'disabled':'')+' onclick="prevQ()">← Sebelumnya</button>'+
+    '<button class="nb nn" onclick="'+(S.qi===29?'submitTest()':'nextQ()')+'">  '+(S.qi===29?'✅ Selesai':'Berikutnya →')+'</button></div>';
+}
+function selA(i){S.answers[S.qi]=i;render();}
+function nextQ(){if(S.answers[S.qi]===undefined){alert('Pilih jawaban terlebih dahulu!');return;}if(S.qi<29)S.qi++;render();}
+function prevQ(){if(S.qi>0)S.qi--;render();}
+
+function submitTest(){
+  var n=Object.keys(S.answers).length;
+  if(n<30){alert('Masih ada '+(30-n)+' soal yang belum dijawab!');return;}
+  var t=TESTS[S.currentTest];
+  var sc=t.scoring(S.answers);
+  var kat=t.kategori(sc);
+  var isBagianB=(S.currentTest==='bigfive'||S.currentTest==='mbti');
+  var payload={tipe:S.currentTest,identity:S.identity,scores:{},answers:S.answers};
+  if(S.currentTest==='sdq'){
+    payload.scores={
+      gejalaEmosional:sc['Gejala Emosional'],
+      masalahPerilaku:sc['Masalah Perilaku'],
+      hiperaktivitas:sc['Hiperaktivitas'],
+      masalahTemanSebaya:sc['Masalah Teman Sebaya'],
+      perilakuPrososial:sc['Perilaku Prososial'],
+      totalKesulitan:sc['Total Kesulitan'],
+      kategori:kat
+    };
+  } else if(S.currentTest==='bigfive'){
+    payload.scores={
+      extraversion:sc.Extraversion,openness:sc.Openness,
+      agreeableness:sc.Agreeableness,conscientiousness:sc.Conscientiousness,
+      neuroticism:sc.Neuroticism,kategori:kat
+    };
+  } else if(S.currentTest==='mbti'){
+    payload.scores={tipe:sc.type,dimE:sc.E,dimS:sc.S,dimT:sc.T,dimJ:sc.J,kategori:kat};
+  } else {
+    payload.scores={total:sc.total,kategori:kat};
+  }
+  S.completed[S.currentTest]=true;
+  S.results=sc;
+  if(isBagianB){
+    // Bagian B: kirim ke GAS DAN tampilkan hasil ke siswa
+    kirimKeGASSilent(payload);
+    go('result');
+  } else {
+    // Bagian A & C: kirim ke GAS, siswa tidak lihat hasil
+    kirimKeGAS(payload,'sukses','error');
+  }
+}
+
+// ============================================================
+// ANGKET ENGINE (Bagian C)
+// ============================================================
+function rATest(){
+  var a=ASPEK[S.angketAspek],q=a.soal[S.qi],ans=S.angketAns[S.qi],prog=Math.round((S.qi/30)*100);
+  var opts=AOPSI.map(function(o,i){return '<button class="obtn'+(ans===i?' sel':'')+'" onclick="selAA('+i+')">'+(i+1)+'. '+o+'</button>';}).join('');
+  return '<button class="back" onclick="go(&quot;aidf&quot;)">← Identitas</button>'+
+    '<div class="idsum"><span class="idc">'+a.icon+' '+a.label+'</span><span class="idc">📛 '+S.identity.nama+'</span><span class="idc">🏫 '+S.identity.kelas+'</span></div>'+
+    '<div class="pbar"><div class="pfill" style="width:'+prog+'%"></div></div>'+
+    '<div style="font-size:11px;opacity:.58;margin-bottom:8px;text-align:right">Pernyataan '+(S.qi+1)+' dari 30</div>'+
+    '<div class="qcard"><div class="qnum">No. '+(S.qi+1)+'</div><div class="qtxt">'+q+'</div>'+
+    '<div class="opts">'+opts+'</div></div>'+
+    '<div class="navb"><button class="nb np" '+(S.qi===0?'disabled':'')+' onclick="prevAQ()">← Sebelumnya</button>'+
+    '<button class="nb nn" onclick="'+(S.qi===29?'submitAngket()':'nextAQ()')+'">  '+(S.qi===29?'✅ Selesai':'Berikutnya →')+'</button></div>';
+}
+function selAA(i){S.angketAns[S.qi]=i;render();}
+function nextAQ(){if(S.angketAns[S.qi]===undefined){alert('Pilih jawaban terlebih dahulu!');return;}if(S.qi<29)S.qi++;render();}
+function prevAQ(){if(S.qi>0)S.qi--;render();}
+
+function submitAngket(){
+  var n=Object.keys(S.angketAns).length;
+  if(n<30){alert('Masih ada '+(30-n)+' pernyataan yang belum dijawab!');return;}
+  var a=ASPEK[S.angketAspek];
+  var subScores=[];
+  for(var g=0;g<5;g++){var sm=0;for(var i=g*6;i<Math.min((g+1)*6,30);i++)sm+=(S.angketAns[i]||0)+1;subScores.push(sm);}
+  var total=0;for(var j=0;j<30;j++)total+=(S.angketAns[j]||0)+1;
+  var pct=Math.round(((total-30)/120)*100);
+  var kat=pct>=80?'Sangat Baik':pct>=60?'Baik':pct>=40?'Cukup':pct>=20?'Kurang':'Perlu Perhatian';
+  var payload={
+    tipe:'angket',
+    aspek:S.angketAspek,
+    identity:S.identity,
+    scores:{sub:subScores,subLabel:a.sub,total:total,persentase:pct,kategori:kat},
+    answers:S.angketAns
+  };
+  S.completed[S.angketAspek]=true;
+  kirimKeGAS(payload,'asukses','aerror');
+}
+
+// ============================================================
+// KIRIM DATA KE GAS
+// ============================================================
+function kirimKeGASSilent(payload){
+  // Kirim data ke GAS di background tanpa menunggu response
+  var xhr=new XMLHttpRequest();
+  xhr.open('POST',GAS_URL,true);
+  xhr.setRequestHeader('Content-Type','text/plain');
+  xhr.send(JSON.stringify(payload));
+  // Tidak perlu callback — siswa sudah lihat hasil, data terkirim di background
+}
+
+function kirimKeGAS(payload,successScreen,errorScreen){
+  go('sending');
+  // URL GAS sudah terkonfigurasi — kirim data langsung
+  var xhr=new XMLHttpRequest();
+  xhr.open('POST',GAS_URL,true);
+  xhr.setRequestHeader('Content-Type','text/plain');
+  xhr.onreadystatechange=function(){
+    if(xhr.readyState===4){
+      if(xhr.status===200){
+        try{
+          var res=JSON.parse(xhr.responseText);
+          if(res.status==='ok')go(successScreen);
+          else{S.errorMsg=res.message||'Terjadi kesalahan';go(errorScreen);}
+        }catch(e){go(successScreen);}
+      } else {
+        S.errorMsg='Koneksi gagal ('+xhr.status+'). Cek koneksi internet Anda.';
+        go(errorScreen);
+      }
+    }
+  };
+  xhr.onerror=function(){
+    S.errorMsg='Tidak dapat terhubung ke server. Pastikan wifi sekolah aktif.';
+    go(errorScreen);
+  };
+  xhr.send(JSON.stringify(payload));
+}
+
+// ============================================================
+// LAYAR LOADING, SUKSES, ERROR
+// ============================================================
+function rSending(){
+  return '<div class="loading-box">'+
+    '<div class="spinner"></div>'+
+    '<h3 style="font-size:16px;margin-bottom:8px">Mengirim Data...</h3>'+
+    '<p style="font-size:13px;opacity:.8">Mohon tunggu, data sedang dikirim ke sistem Guru BK.</p>'+
+    '<p style="font-size:12px;opacity:.6;margin-top:6px">Jangan tutup halaman ini.</p>'+
+    '</div>';
+}
+function rSukses(){
+  var isAngket=S.screen==='asukses';
+  var label=isAngket?(ASPEK[S.angketAspek]?ASPEK[S.angketAspek].icon+' '+ASPEK[S.angketAspek].label:'Angket'):(TESTS[S.currentTest]?TESTS[S.currentTest].name:'Tes');
+  return '<div class="sukses-box">'+
+    '<div class="ico">✅</div>'+
+    '<h2>Data Berhasil Dikirim!</h2>'+
+    '<p>Terima kasih, <strong>'+S.identity.nama+'</strong>!</p>'+
+    '<p>Hasil <strong>'+label+'</strong> kamu sudah diterima oleh Guru BK.</p>'+
+    '<p style="margin-top:10px;font-size:12px;background:rgba(255,255,255,.1);border-radius:8px;padding:10px">'+
+    '📌 Hasil analisis akan dibahas bersama Guru BK dalam sesi bimbingan konseling. '+
+    'Guru BK akan menghubungimu jika diperlukan.</p>'+
+    '</div>'+
+    '<button class="sbtn" onclick="go(\''+(isAngket?'sC':'sA')+'\')">← Kerjakan Tes Lain</button>'+
+    '<button class="sbtn" style="margin-top:8px;background:linear-gradient(135deg,#1a3a5c,#0d6b4e)" onclick="go(&quot;main&quot;)">🏠 Beranda</button>';
+}
+function rError(){
+  return '<div class="err-box">'+
+    '<h3>❌ Pengiriman Gagal</h3>'+
+    '<p>'+(S.errorMsg||'Terjadi kesalahan saat mengirim data.')+'</p>'+
+    '<p>Hubungi Guru BK untuk bantuan.</p>'+
+    '</div>'+
+    '<button class="sbtn" onclick="cobaLagi()">🔄 Coba Lagi</button>'+
+    '<button class="sbtn" style="margin-top:8px;background:rgba(255,255,255,.15)" onclick="go(&quot;main&quot;)">🏠 Beranda</button>';
+}
+function cobaLagi(){
+  var isAngket=S.screen==='aerror';
+  go(isAngket?'atest':'test');
+}
+
+// ============================================================
+// GAMES
+// ============================================================
+
+function rResult(){
+  var id=S.currentTest,t=TESTS[id],sc=S.results,idt=S.identity;
+  var kat=t.kategori(sc);
+  var body='';
+  if(id==='bigfive')body=rBigFive(sc);
+  else if(id==='mbti')body=rMBTI(sc);
+  return '<button class="back" onclick="goSB()">&#8592; Kembali</button>'+
+    '<div class="rc">'+
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">'+
+    '<div class="rt">📊 Hasil '+t.name+'</div><span class="done-b">✅ Selesai</span></div>'+
+    '<div class="idsum"><span class="idc">📛 '+idt.nama+' ('+idt.panggil+')</span><span class="idc">🏫 '+idt.kelas+'</span><span class="idc">📅 '+idt.tgl_pel+'</span><span class="idc">'+idt.usia+'</span></div>'+
+    body+'</div>'+
+    '<button class="sbtn" onclick="goSB()">&#8592; Kerjakan Tes Lain</button>'+
+    '<button class="sbtn" style="margin-top:8px;background:linear-gradient(135deg,#1a3a5c,#0d6b4e)" onclick="goMain()">&#127968; Beranda</button>';
+}
+
+function bh(label,val,max,color,nar){
+  var p=Math.round((val/max)*100);
+  return '<div style="margin:6px 0">'+
+    '<div style="font-size:11px;margin-bottom:2px;display:flex;justify-content:space-between"><span>'+label+'</span><span>'+val+'/'+max+' ('+p+'%)</span></div>'+
+    '<div style="background:rgba(255,255,255,.14);border-radius:6px;height:20px;overflow:hidden">'+
+    '<div style="width:'+p+'%;height:100%;border-radius:6px;background:'+color+';display:flex;align-items:center;padding-left:8px;font-size:10px;font-weight:600;color:rgba(255,255,255,.95)">'+(p>18?p+'%':'')+'</div></div>'+
+    (nar?'<div style="font-size:11px;opacity:.68;margin-top:2px;font-style:italic">'+nar+'</div>':'')+'</div>';
+}
+
+function rBigFive(s){
+  var col={Extraversion:'#f0a500',Openness:'#9c27b0',Agreeableness:'#00b050',Conscientiousness:'#0070c0',Neuroticism:'#e03030'};
+
+  var DATA={
+    Extraversion:{
+      icon:'⚡',
+      tinggi:{
+        label:'Ekstravert',
+        narasi:'Kamu adalah tipe yang suka hangout, keramaian, dan jadi bagian dari obrolan seru! Energimu datang dari bertemu orang-orang baru dan berinteraksi. Kamu cenderung ekspresif, aktif bicara, dan gampang deketin siapa aja.',
+        kelebihan:['Mudah berteman dan membangun koneksi baru','Komunikatif dan percaya diri di depan orang banyak','Cocok jadi pemimpin kelompok atau MC','Energik dan antusias dalam kegiatan tim'],
+        kekurangan:['Kadang susah menikmati waktu sendiri','Bisa terlalu banyak ngomong sampai lupa dengerin orang lain','Perlu keramaian terus — bisa gelisah kalau sendirian'],
+        potensi:'Karir yang cocok buat kamu: public speaker, guru, presenter, event organizer, sales, broadcaster. Kamu bakal bersinar di profesi yang melibatkan banyak interaksi!',
+        saran:'Latih juga kemampuan refleksi diri. Coba sesekali journaling atau meditasi singkat agar kamu bisa lebih dalam mengenal dirimu sendiri.'
+      },
+      rendah:{
+        label:'Introvert',
+        narasi:'Kamu lebih suka ketenangan dan waktu sendiri untuk isi ulang energi. Bukan berarti antisosial ya — kamu hanya lebih nyaman dengan lingkaran pertemanan yang kecil tapi berkualitas.',
+        kelebihan:['Kemampuan fokus dan konsentrasi yang dalam','Pemikir mendalam yang tidak asal bicara','Pendengar yang sangat baik dan empati tinggi','Mandiri dan tidak bergantung pada validasi orang lain'],
+        kekurangan:['Mungkin dianggap pendiam atau susah didekati','Kurang proaktif dalam situasi sosial baru','Bisa kelelahan jika terlalu lama di lingkungan ramai'],
+        potensi:'Karir yang cocok: peneliti, penulis, programmer, analis data, desainer, seniman, atau profesi yang butuh kedalaman berpikir dan fokus tinggi.',
+        saran:'Tantang dirimu untuk speak up di kelas minimal sekali per hari. Bergabung di satu ekskul yang kamu minati bisa jadi cara nyaman untuk memperluas pergaulan.'
+      }
+    },
+    Openness:{
+      icon:'🌟',
+      tinggi:{
+        label:'Sangat Terbuka & Kreatif',
+        narasi:'Otakmu selalu penasaran dan penuh ide! Kamu suka hal-hal baru, tidak suka monoton, dan punya imajinasi yang kaya. Buku, seni, musik, atau sains — semua menarik buatmu!',
+        kelebihan:['Sangat kreatif dan inovatif dalam memecahkan masalah','Mudah beradaptasi dengan perubahan','Pikiran terbuka terhadap ide-ide berbeda','Belajar hal baru terasa menyenangkan'],
+        kekurangan:['Bisa terlalu idealis sampai susah fokus ke satu hal','Sering punya banyak proyek tapi sulit diselesaikan','Kadang overthinking karena terlalu banyak ide'],
+        potensi:'Karir yang cocok: seniman, ilmuwan, inovator, entrepreneur, arsitek, jurnalis, desainer. Kamu punya bahan bakar kreativitas yang langka!',
+        saran:'Latih kemampuan eksekusi — tidak cukup hanya punya ide. Pilih satu proyek, selesaikan sampai tuntas, baru mulai yang baru.'
+      },
+      rendah:{
+        label:'Praktis & Realistis',
+        narasi:'Kamu adalah tipe yang lebih percaya fakta daripada teori. Kamu suka hal yang sudah terbukti dan tidak suka buang waktu dengan sesuatu yang tidak jelas manfaatnya.',
+        kelebihan:['Sangat andal dan konsisten dalam mengerjakan tugas','Tidak mudah terbawa tren yang tidak berguna','Fokus pada hasil nyata yang bisa dilihat','Efisien dan tidak bertele-tele'],
+        kekurangan:['Kadang resisten terhadap ide atau cara baru','Bisa dianggap kurang kreatif oleh orang lain','Perlu dorongan lebih untuk mencoba hal di luar zona nyaman'],
+        potensi:'Karir yang cocok: akuntan, teknisi, manajer proyek, dokter, pengacara, atau profesi yang butuh ketelitian dan konsistensi tinggi.',
+        saran:'Coba sesekali keluar dari rutinitas — ikuti workshop atau hobi baru. Kreativitas bisa diasah, bukan cuma bakat bawaan!'
+      }
+    },
+    Agreeableness:{
+      icon:'💚',
+      tinggi:{
+        label:'Hangat & Kooperatif',
+        narasi:'Kamu orang yang baik hati, peduli, dan gampang empatin perasaan orang lain. Teman-temanmu pasti nyaman curhat ke kamu karena kamu tidak pernah menghakimi.',
+        kelebihan:['Empati tinggi — mudah memahami perasaan orang lain','Kooperatif dan menyenangkan dalam kerja tim','Dipercaya dan disukai banyak orang','Mampu meredakan konflik dan menciptakan harmoni'],
+        kekurangan:['Terlalu mudah bilang "iya" padahal sebenarnya tidak mau','Sering mengorbankan kebutuhan sendiri demi orang lain','Bisa dimanfaatkan oleh orang yang tidak bertanggung jawab'],
+        potensi:'Karir yang cocok: konselor, guru, perawat, psikolog, dokter, pekerja sosial, HRD. Kamu punya jiwa melayani yang sangat berharga!',
+        saran:'Belajar bilang "tidak" dengan sopan itu penting! Jaga dirimu sendiri dulu agar kamu bisa terus membantu orang lain dengan tulus.'
+      },
+      rendah:{
+        label:'Tegas & Mandiri',
+        narasi:'Kamu tipe yang berani berpendapat dan tidak mudah terpengaruh opini orang lain. Kamu bisa membuat keputusan berdasarkan logika tanpa harus menyenangkan semua pihak.',
+        kelebihan:['Tegas dan tidak mudah dimanipulasi','Objektif dalam mengambil keputusan','Berani berbeda pendapat demi kebenaran','Tidak bergantung pada pujian atau persetujuan orang lain'],
+        kekurangan:['Bisa terkesan dingin atau tidak peduli','Kadang terlalu kritis sehingga menyinggung perasaan orang','Perlu usaha lebih untuk membangun hubungan yang hangat'],
+        potensi:'Karir yang cocok: hakim, pengacara, analis bisnis, dokter bedah, peneliti, manajer. Ketegasanmu adalah aset di profesi yang butuh objektivitas tinggi!',
+        saran:'Latih empati dengan cara aktif mendengarkan tanpa langsung memberi solusi. Terkadang orang hanya butuh didengar, bukan dinilai.'
+      }
+    },
+    Conscientiousness:{
+      icon:'🎯',
+      tinggi:{
+        label:'Sangat Disiplin & Terorganisir',
+        narasi:'Kamu adalah tipe pelajar impian — rajin, teratur, dan selalu menyelesaikan apa yang kamu mulai. Tas rapih, catatan lengkap, tugas dikumpul tepat waktu. Ini bukan kebetulan, ini karakter!',
+        kelebihan:['Disiplin tinggi dan konsisten dalam belajar','Terorganisir — tahu prioritas mana yang harus dikerjakan dulu','Dapat diandalkan oleh guru dan teman-teman','Tekun dan tidak mudah menyerah'],
+        kekurangan:['Bisa terlalu perfeksionis sampai bikin diri sendiri stress','Susah santai karena selalu mau sempurna','Kadang terlalu kaku dengan rencana yang sudah dibuat'],
+        potensi:'Ini adalah PREDIKTOR TERKUAT keberhasilan akademik dan karir! Karir cocok: dokter, pilot, akuntan, manajer, ilmuwan, hakim. Kamu punya fondasi emas untuk sukses!',
+        saran:'Ingat bahwa istirahat bukan pemborosan waktu — itu adalah investasi produktivitas. Beri dirimu reward setelah menyelesaikan target!'
+      },
+      rendah:{
+        label:'Fleksibel & Spontan',
+        narasi:'Kamu hidup di momen sekarang dan tidak suka terikat aturan kaku. Kamu bisa beradaptasi cepat dan sering punya solusi kreatif di saat mendadak.',
+        kelebihan:['Fleksibel dan mudah beradaptasi pada perubahan','Kreatif dalam situasi yang tidak terduga','Tidak mudah stress ketika rencana berubah','Santai dan menyenangkan untuk diajak kerja sama'],
+        kekurangan:['Sering menunda tugas sampai mepet deadline','Sulit mempertahankan rutinitas yang konsisten','Organisasi diri perlu ditingkatkan'],
+        potensi:'Karir yang cocok: entrepreneur, seniman, desainer, event planner, jurnalis. Fleksibilitasmu adalah kekuatan di industri yang bergerak cepat!',
+        saran:'Coba teknik "time blocking" — blok waktu khusus untuk belajar setiap hari meski hanya 30 menit. Konsistensi kecil lebih baik daripada belajar semalaman sekali seminggu.'
+      }
+    },
+    Neuroticism:{
+      icon:'🧘',
+      tinggi:{
+        label:'Peka & Sensitif Emosional',
+        narasi:'Kamu merasakan emosi dengan sangat dalam. Hal-hal yang orang lain anggap biasa bisa terasa sangat berat buatmu. Ini bukan kelemahan — ini tanda bahwa kamu punya kepekaan yang luar biasa.',
+        kelebihan:['Sangat peka terhadap perasaan orang lain','Mampu merasakan nuansa emosi yang orang lain lewatkan','Motivasi tinggi karena tidak mau mengecewakan orang yang dicintai','Potensi empati yang sangat dalam'],
+        kekurangan:['Mudah cemas, khawatir, atau overthinking','Mood bisa berubah cukup cepat','Tekanan kecil bisa terasa sangat besar','Butuh lebih banyak waktu recovery setelah situasi stressful'],
+        potensi:'Kepekaan emosionalmu bisa jadi kekuatan besar di bidang seni, konseling, psikologi, atau kepemimpinan yang penuh empati. Banyak tokoh besar justru sangat sensitif!',
+        saran:'Pelajari teknik regulasi emosi: napas dalam 4-7-8, grounding (perhatikan 5 benda di sekitarmu), atau olahraga ringan. Tidur cukup dan kurangi kafein juga sangat membantu menstabilkan mood.'
+      },
+      rendah:{
+        label:'Stabil & Tenang',
+        narasi:'Kamu adalah tipe yang tetap kalem bahkan di situasi paling menegangkan. Ujian mendadak? Presentasi dadakan? Kamu bisa handle dengan tenang. Ini kekuatan yang sangat berharga!',
+        kelebihan:['Stabil secara emosional di bawah tekanan','Tidak mudah panik atau overthinking','Mood konsisten dan dapat diprediksi','Menjadi "jangkar" yang menenangkan bagi orang-orang di sekitarmu'],
+        kekurangan:['Kadang kurang peka terhadap sinyal emosi orang lain','Bisa terlihat terlalu "santai" di situasi yang sebenarnya serius','Perlu usaha lebih untuk menunjukkan empati secara ekspresif'],
+        potensi:'Karir yang cocok: dokter UGD, pilot, tentara, pemimpin tim krisis, trader saham. Stabilitas emosionalmu adalah aset super langka di dunia profesional!',
+        saran:'Latih kepekaan emosionalmu dengan aktif menanyakan perasaan teman dan keluarga. Praktik empati bisa diasah meski tidak datang secara alami.'
+      }
+    }
+  };
+
+  var keys=['Extraversion','Openness','Agreeableness','Conscientiousness','Neuroticism'];
+  var h='';
+
+  // GRAFIK
+  h+='<div style="font-size:13px;font-weight:700;margin:14px 0 8px;color:rgba(255,255,255,.9);border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:4px">📊 Grafik Profil Kepribadianmu</div>';
+  keys.forEach(function(k){
+    var v=s[k],pct=Math.round((v/20)*100),lv=v>=10?'tinggi':'rendah';
+    var d=DATA[k][lv];
+    h+='<div style="margin:8px 0">';
+    h+='<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">';
+    h+='<span style="font-weight:600">'+DATA[k].icon+' '+k+' — <span style="color:'+col[k]+'">'+d.label+'</span></span>';
+    h+='<span style="opacity:.7">'+v+'/20 ('+pct+'%)</span></div>';
+    h+='<div style="background:rgba(255,255,255,.14);border-radius:8px;height:22px;overflow:hidden">';
+    h+='<div style="width:'+pct+'%;height:100%;background:'+col[k]+';border-radius:8px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:700;color:#fff">'+(pct>15?pct+'%':'')+'</div></div>';
+    h+='<div style="font-size:11px;color:rgba(255,255,255,.65);margin-top:3px;font-style:italic">'+d.narasi.substring(0,90)+'...</div>';
+    h+='</div>';
+  });
+
+  // NARASI PER DIMENSI
+  h+='<div style="font-size:13px;font-weight:700;margin:16px 0 8px;color:rgba(255,255,255,.9);border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:4px">🔍 Kenali Dirimu Lebih Dalam</div>';
+  keys.forEach(function(k){
+    var v=s[k],lv=v>=10?'tinggi':'rendah',d=DATA[k][lv];
+    h+='<div style="background:rgba(255,255,255,.08);border-left:3px solid '+col[k]+';border-radius:0 10px 10px 0;padding:12px;margin:8px 0">';
+    h+='<div style="font-size:13px;font-weight:700;margin-bottom:6px">'+DATA[k].icon+' '+k+' — <span style="color:'+col[k]+'">'+d.label+'</span></div>';
+    h+='<p style="font-size:12px;line-height:1.65;margin-bottom:8px">'+d.narasi+'</p>';
+    // Kelebihan & kekurangan
+    h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px">';
+    h+='<div style="background:rgba(0,200,100,.1);border:1px solid rgba(0,200,100,.3);border-radius:8px;padding:8px">';
+    h+='<div style="color:#00e676;font-size:11px;font-weight:700;margin-bottom:4px">✅ Kelebihanmu</div>';
+    d.kelebihan.forEach(function(x){h+='<div style="font-size:11px;line-height:1.5;margin-bottom:2px">• '+x+'</div>';});
+    h+='</div>';
+    h+='<div style="background:rgba(255,100,100,.1);border:1px solid rgba(255,100,100,.3);border-radius:8px;padding:8px">';
+    h+='<div style="color:#ff8a80;font-size:11px;font-weight:700;margin-bottom:4px">⚠️ Yang Perlu Dilatih</div>';
+    d.kekurangan.forEach(function(x){h+='<div style="font-size:11px;line-height:1.5;margin-bottom:2px">• '+x+'</div>';});
+    h+='</div></div>';
+    // Potensi
+    h+='<div style="background:rgba(240,165,0,.1);border:1px solid rgba(240,165,0,.3);border-radius:8px;padding:8px;margin-bottom:7px">';
+    h+='<div style="color:#f0a500;font-size:11px;font-weight:700;margin-bottom:3px">🚀 Potensi & Karir</div>';
+    h+='<div style="font-size:11px;line-height:1.5">'+d.potensi+'</div></div>';
+    // Saran
+    h+='<div style="background:rgba(100,181,246,.1);border:1px solid rgba(100,181,246,.3);border-radius:8px;padding:8px">';
+    h+='<div style="color:#90caf9;font-size:11px;font-weight:700;margin-bottom:3px">💡 Tips untuk Kamu</div>';
+    h+='<div style="font-size:11px;line-height:1.5">'+d.saran+'</div></div>';
+    h+='</div>';
+  });
+
+  // MOTIVASI
+  h+='<div style="background:linear-gradient(135deg,rgba(240,165,0,.18),rgba(224,123,0,.1));border:1px solid rgba(240,165,0,.4);border-radius:12px;padding:14px;margin:12px 0;text-align:center">';
+  h+='<div style="font-size:15px;font-weight:700;margin-bottom:6px">✨ Pesan untuk Kamu</div>';
+  h+='<p style="font-size:12px;line-height:1.6;font-style:italic">"Kepribadianmu bukan takdir — itu adalah titik awal perjalanan luar biasamu. Setiap dimensi kepribadian memiliki kekuatan unik. Kenali, terima, dan maksimalkan dirimu!" — Carl Rogers</p>';
+  h+='</div>';
+
+  // DASAR TEORI SINGKAT
+  h+='<div style="background:rgba(255,255,255,.06);border-radius:10px;padding:12px;margin:8px 0;font-size:11px;line-height:1.6;color:rgba(255,255,255,.75)">';
+  h+='<strong style="color:rgba(255,255,255,.9)">📚 Tentang Big Five (Costa & McCrae, 1992)</strong><br>';
+  h+='Model Big Five atau OCEAN adalah teori kepribadian paling valid secara ilmiah, digunakan di lebih dari 50 negara. Lima dimensi ini menggambarkan kepribadianmu secara komprehensif — bukan tipe yang kaku, tapi profil unik yang hanya kamu miliki!';
+  h+='</div>';
+
+  return h;
+}
+
+function rMBTI(s){
+  var tp=s.type;
+
+  var TIPE_DB={
+    INTJ:{nama:'Arsitek 🏛️',tagline:'Pemikir strategis yang selalu punya rencana',narasi:'Kamu adalah tipe yang paling independen dan analitis. Otakmu selalu menyusun strategi jangka panjang, dan kamu tidak butuh banyak orang untuk merasa lengkap. Kamu tahu apa yang kamu mau dan punya rencana untuk mencapainya!',kelebihan:['Visioner — selalu berpikir jauh ke depan','Mandiri dan tidak ikut-ikutan tren','Analitis dan sangat detail dalam perencanaan','Tekad yang sangat kuat untuk mencapai tujuan'],kekurangan:['Bisa terkesan arogan atau terlalu kritis','Sulit menerima cara kerja orang yang berbeda','Kurang ekspresif secara emosional'],potensi:'Ilmuwan, arsitek, programmer, analis strategis, CEO, peneliti. Kamu punya kombinasi langka antara visi besar dan kemampuan eksekusi!',saran:'Belajar lebih terbuka menerima masukan orang lain. Tidak semua orang harus setuju, tapi mendengarkan akan membuatmu lebih bijak.'},
+    INTP:{nama:'Logikus 🔬',tagline:'Pemikir inovatif yang haus akan pengetahuan',narasi:'Kamu adalah mesin berpikir yang tidak pernah berhenti! Pertanyaan "kenapa?" dan "bagaimana?" selalu ada di kepalamu. Kamu lebih suka logika daripada drama, dan suka menjelajahi ide-ide abstrak yang rumit.',kelebihan:['Sangat analitis dan logis','Kreatif dalam memecahkan masalah kompleks','Pikiran terbuka terhadap teori dan konsep baru','Jujur dan tidak suka basa-basi'],kekurangan:['Bisa terlalu banyak analisis tanpa action','Kurang memperhatikan perasaan orang lain','Sering tampak "di dunia sendiri"'],potensi:'Matematikawan, ilmuwan, programmer, filsuf, analis data, insinyur. Otakmu adalah laboratorium ide yang tidak ada habisnya!',saran:'Latih diri untuk menyelesaikan satu proyek sampai tuntas sebelum mulai yang baru. Ide brilian tidak ada artinya jika tidak dieksekusi!'},
+    ENTJ:{nama:'Komandan 👑',tagline:'Pemimpin alami yang berani dan efisien',narasi:'Kamu lahir untuk memimpin! Kamu tahu cara mengorganisir orang, mengambil keputusan cepat, dan mendorong tim mencapai target. Di mana ada masalah, kamu sudah punya solusinya.',kelebihan:['Kepemimpinan alami yang kuat','Efisien dan berorientasi pada hasil','Berani mengambil keputusan sulit','Karisma yang membuat orang mau mengikutimu'],kekurangan:['Bisa terlalu dominan dan keras','Kurang sabar dengan orang yang lambat','Terlalu fokus pada tujuan sampai lupa berempati'],potensi:'CEO, direktur, pengacara, konsultan strategi, politisi, manajer senior. Kamu punya bahan bakar untuk menjadi pemimpin yang mengubah dunia!',saran:'Ingat bahwa memimpin bukan berarti mengontrol segalanya. Belajar mendelegasikan dan percayakan anggota timmu — mereka juga punya kemampuan!'},
+    ENTP:{nama:'Pendebat 💡',tagline:'Inovator cerdas yang suka tantangan intelektual',narasi:'Kamu suka debat bukan untuk menang, tapi untuk menemukan kebenaran! Kamu selalu punya ide segar, berani mempertanyakan status quo, dan tidak takut berpikir di luar kotak.',kelebihan:['Kreatif dan penuh ide inovatif','Sangat adaptif terhadap perubahan','Kemampuan debat dan argumentasi yang tajam','Bisa melihat berbagai sudut pandang'],kekurangan:['Sering memulai banyak hal tapi sulit menyelesaikannya','Bisa membuat orang lain kesal karena terlalu suka berdebat','Perlu struktur lebih dalam pekerjaan'],potensi:'Entrepreneur, jurnalis investigasi, pengacara, konsultan inovasi, komedian, penulis. Ide-idemu bisa mengubah industri jika dieksekusi dengan benar!',saran:'Fokus dan konsistensi adalah kunci. Pilih satu ide terbaik, komit 100%, dan selesaikan sebelum tergoda ide baru berikutnya.'},
+    INFJ:{nama:'Advokat 🌿',tagline:'Idealis bermakna yang peduli pada perubahan dunia',narasi:'Kamu adalah kombinasi langka antara visioner dan empati yang dalam. Kamu tidak hanya bermimpi tentang dunia yang lebih baik — kamu benar-benar mau berbuat sesuatu untuk mewujudkannya.',kelebihan:['Empati yang sangat dalam dan tulus','Visi jangka panjang yang bermakna','Komitmen kuat pada nilai-nilai yang diyakini','Intuitif dan bisa membaca situasi dengan baik'],kekurangan:['Terlalu perfeksionis dan mudah kecewa','Sering mengambil beban orang lain menjadi beban sendiri','Butuh waktu sendiri yang lebih banyak dari orang lain'],potensi:'Psikolog, konselor, penulis, aktivis, guru inspiratif, pemimpin komunitas. Kamu adalah tipe yang lahir untuk membuat dunia jadi tempat yang lebih baik!',saran:'Jaga dirimu sendiri dulu. Kamu tidak bisa menuangkan air dari teko kosong — self-care bukan egois, itu kebutuhan!'},
+    INFP:{nama:'Mediator 🎨',tagline:'Jiwa bebas yang setia pada nilai dan kreativitas',narasi:'Kamu adalah pemimpi yang punya hati sebesar semesta. Kreativitas, empati, dan nilai-nilai yang kamu pegang sangat kuat membentuk siapa kamu. Kamu melihat keindahan di tempat orang lain tidak melihatnya.',kelebihan:['Kreativitas yang sangat tinggi','Empati mendalam dan tulus','Setia pada nilai dan prinsip yang diyakini','Imajinatif dan penuh inspirasi'],kekurangan:['Terlalu sensitif terhadap kritik','Sering idealis sampai susah menerima kenyataan','Perlu motivasi ekstra untuk hal-hal yang tidak bermakna bagimu'],potensi:'Penulis, seniman, musisi, psikolog, konselor, aktivis sosial, desainer. Kreativitas dan empatimu adalah kombinasi langka yang sangat dibutuhkan dunia!',saran:'Jangan sembunyikan karyamu! Dunia butuh melihat apa yang ada di pikiranmu. Keberanian berbagi adalah langkah pertama menuju dampak nyata.'},
+    ENFJ:{nama:'Protagonis 🌟',tagline:'Pemimpin karismatik yang menginspirasi orang-orang di sekitarnya',narasi:'Kamu adalah magnet sosial yang alami! Kamu tahu cara membuat semua orang merasa diterima, didengar, dan termotivasi. Orang-orang secara alami ingin mengikutimu — bukan karena kamu memaksa, tapi karena kamu genuinely peduli.',kelebihan:['Karisma alami yang menginspirasi','Empati tinggi dan kemampuan komunikasi luar biasa','Pemimpin yang memberdayakan, bukan mendominasi','Penuh semangat dan antusias dalam membantu orang berkembang'],kekurangan:['Sering terlalu fokus pada orang lain sampai lupa diri sendiri','Sulit menerima kritik karena sangat peduli pada hubungan','Bisa terlalu idealis tentang orang-orang di sekitarnya'],potensi:'Guru, pelatih, konselor, pemimpin komunitas, public speaker, terapis. Kamu punya kekuatan untuk mengubah hidup orang lain secara positif!',saran:'Ingat bahwa kamu juga butuh dukungan. Jangan takut menunjukkan kelemahanmu kepada orang yang kamu percaya — itu tanda kekuatan, bukan kelemahan.'},
+    ENFP:{nama:'Aktivis 🦋',tagline:'Jiwa bebas yang penuh semangat dan kreativitas',narasi:'Hidup bagimu adalah petualangan yang tidak ada habisnya! Kamu selalu punya energi untuk hal-hal baru, orang-orang baru, dan kemungkinan-kemungkinan baru. Antusiasme dan kreativitasmu sangat menular!',kelebihan:['Energi dan antusiasme yang sangat menular','Kreatif dan penuh ide segar','Kemampuan menghubungkan orang-orang dengan mudah','Optimis dan selalu melihat potensi positif'],kekurangan:['Susah fokus pada satu hal terlalu lama','Bisa terlalu impulsif dalam mengambil keputusan','Perlu struktur lebih untuk menyelesaikan proyek'],potensi:'Jurnalis, aktor, public speaker, konselor, guru, entrepreneur, kreator konten. Energi positifmu bisa menggerakkan orang-orang!',saran:'Buat "selesai sebelum mulai" jadi mantra hidupmu. Setiap kali muncul ide baru yang menggoda, tanya dirimu: "Apa yang sedang aku kerjakan sudah selesai?"'},
+    ISTJ:{nama:'Logistik 📋',tagline:'Pilar yang andal, teliti, dan bertanggung jawab',narasi:'Kalau ada orang yang bisa diandalkan 100%, itu adalah kamu. Kamu adalah tipe yang selalu menepati janji, mengerjakan tugas sampai tuntas, dan tidak suka setengah-setengah. Orang-orang di sekitarmu sangat beruntung punya kamu!',kelebihan:['Sangat andal dan dapat dipercaya sepenuhnya','Teliti dan berorientasi pada detail','Bertanggung jawab dan konsisten','Tidak mudah tergoda hal-hal yang tidak penting'],kekurangan:['Bisa terlalu kaku dengan aturan dan prosedur','Susah beradaptasi ketika rencana tiba-tiba berubah','Terkadang terlalu serius dan kurang spontan'],potensi:'Akuntan, hakim, manajer proyek, dokter, insinyur, militer, administrator. Keandalan dan integritasmu adalah fondasi karir yang luar biasa!',saran:'Latih fleksibilitas dengan mencoba satu hal baru setiap minggu. Perubahan bukan musuh — kadang itu adalah kesempatan terbaik yang datang dengan baju berbeda.'},
+    ISFJ:{nama:'Pembela 🛡️',tagline:'Pelindung hangat yang selalu hadir untuk orang yang dicintai',narasi:'Kamu adalah orang yang selalu ada ketika orang lain butuh bantuan. Diam-diam kamu mengingat detail kecil tentang orang-orang yang kamu sayangi — tanggal ulang tahun mereka, makanan favorit, hal-hal yang membuat mereka sedih. Kamu adalah harta yang sesungguhnya!',kelebihan:['Sangat peduli dan hangat terhadap orang lain','Setia dan dapat dipercaya sepenuhnya','Penuh perhatian pada detail dan kebutuhan orang','Praktis dalam membantu secara nyata'],kekurangan:['Sulit menolak permintaan orang lain','Sering mengabaikan kebutuhan sendiri','Butuh pengakuan tapi jarang memintanya'],potensi:'Perawat, guru, konselor, dokter umum, psikolog anak, pekerja sosial. Kehangatanmu adalah obat bagi banyak orang!',saran:'Belajar bahwa merawat diri sendiri sama pentingnya dengan merawat orang lain. Kamu bukan egois jika sesekali memprioritaskan kebahagiaanmu sendiri!'},
+    ESTJ:{nama:'Eksekutif 💼',tagline:'Organisator andal yang menjaga segalanya tetap berjalan',narasi:'Kamu adalah orang yang membuat segala sesuatu berjalan sesuai rencana. Di mana ada kekacauan, kamu bawa ketertiban. Di mana ada kelalaian, kamu bawa tanggung jawab. Tim mana pun sangat beruntung punya kamu!',kelebihan:['Sangat terorganisir dan efisien','Pemimpin yang tegas dan adil','Dapat diandalkan untuk menyelesaikan tugas tepat waktu','Komitmen tinggi terhadap standar dan kualitas'],kekurangan:['Bisa terlalu keras dalam menilai orang lain','Kurang fleksibel ketika situasi butuh improvisasi','Terkadang terlalu fokus pada aturan daripada kebutuhan orang'],potensi:'Manajer, eksekutif bisnis, militer, hakim, pengacara, administrator pendidikan. Kemampuan organisasimu adalah senjata karir yang sangat kuat!',saran:'Coba sesekali lepas kontrol dan biarkan orang lain memimpin. Kepercayaan kepada tim adalah tanda pemimpin yang benar-benar matang.'},
+    ESFJ:{nama:'Konsul 🤝',tagline:'Penjaga harmoni yang tulus dan penuh perhatian',narasi:'Kamu adalah lem sosial yang menyatukan semua orang! Kamu tahu cara membuat semua orang merasa nyaman, diperhatikan, dan diterima. Suasana yang harmonis adalah prioritas utamamu.',kelebihan:['Sangat kooperatif dan menyenangkan','Peka terhadap kebutuhan dan perasaan orang lain','Loyalitas yang sangat tinggi kepada orang-orang yang dicintai','Kemampuan organisasi dan koordinasi yang baik'],kekurangan:['Terlalu bergantung pada persetujuan orang lain','Sulit membuat keputusan yang mungkin menyakiti perasaan seseorang','Bisa terlalu mengikuti ekspektasi sosial'],potensi:'Guru, dokter, HRD, event organizer, perawat, konselor, customer service. Kehangatan dan kepedulianmu adalah nilai jual yang tidak ternilai!',saran:'Percaya bahwa pendapatmu valid bahkan tanpa validasi orang lain. Belajar membuat keputusan berdasarkan nilai dan logikamu sendiri.'},
+    ISTP:{nama:'Virtuoso 🔧',tagline:'Pemecah masalah praktis yang tenang di bawah tekanan',narasi:'Kamu adalah orang yang paling tenang di ruangan ketika semua orang panik. Kamu suka memahami bagaimana sesuatu bekerja — dan kamu bisa memperbaiki hampir apa saja! Tangan dingin, pikiran jernih.',kelebihan:['Sangat tenang dan logis di situasi krisis','Praktis dan langsung ke inti masalah','Kemampuan teknis dan problem solving yang tinggi','Tidak dramatis dan efisien dalam bertindak'],kekurangan:['Bisa terlihat terlalu dingin secara emosional','Sulit mengekspresikan perasaan secara verbal','Perlu kebebasan dan tidak suka diatur terlalu ketat'],potensi:'Teknisi, pilot, insinyur, dokter bedah, atlet, programmer, mekanik. Kemampuan teknismu dan ketenangan di bawah tekanan adalah kombinasi yang langka dan sangat berharga!',saran:'Latih kemampuan komunikasi emosionalmu. Coba tanyakan perasaan orang-orang di sekitarmu — mendengarkan bisa membuka dunia yang belum pernah kamu bayangkan.'},
+    ISFP:{nama:'Petualang 🎭',tagline:'Jiwa bebas yang artistik dan penuh kepekaan',narasi:'Kamu hidup dengan hati. Keindahan, keaslian, dan kebebasan berekspresi adalah napas kehidupanmu. Kamu tidak suka berpura-pura — kamu ingin jadi dirimu sendiri sepenuhnya, dan itu adalah kekuatanmu yang paling besar.',kelebihan:['Sangat peka terhadap keindahan dan estetika','Tulus dan autentik dalam semua hubungan','Fleksibel dan tidak suka konflik yang tidak perlu','Sangat kreatif dan ekspresif'],kekurangan:['Bisa terlalu menghindari konflik sehingga masalah tidak terselesaikan','Susah menerima kritik yang terasa menyerang identitas','Perlu dorongan lebih untuk membuat komitmen jangka panjang'],potensi:'Desainer grafis, fotografer, musisi, seniman, chef, dokter hewan, terapis. Kepekaan artistikmu bisa mengubah profesi apapun menjadi karya seni!',saran:'Berani tunjukkan karyamu ke dunia! Bukan berarti harus viral — cukup mulai berbagi dengan orang-orang yang kamu percaya. Dunia butuh melihat perspektifmu.'},
+    ESTP:{nama:'Pengusaha ⚡',tagline:'Petualang berani yang hidup di momen sekarang',narasi:'Kamu adalah aksi, bukan kata-kata! Kamu suka mengambil risiko, berpikir cepat, dan bergerak lebih cepat. Kamu paling bersinar ketika situasi menuntut keputusan instan dan keberanian.',kelebihan:['Percaya diri tinggi dan berani mengambil risiko','Kemampuan membaca situasi dan bertindak cepat','Energik dan selalu bersemangat','Kemampuan persuasi dan negosiasi yang kuat'],kekurangan:['Terkadang terlalu impulsif dan tidak cukup berpikir jangka panjang','Bisa mengambil risiko yang terlalu besar','Perlu usaha lebih untuk menyelesaikan hal-hal yang membosankan'],potensi:'Entrepreneur, atlet profesional, sales eksekutif, broker, paramedis, manajer krisis. Kamu adalah mesin penggerak yang beroperasi paling baik di situasi dinamis!',saran:'Sebelum mengambil keputusan besar, coba hitung sampai 10 dan tanyakan: "Apa konsekuensi jangka panjang dari ini?" Sedikit lebih sabar bisa mencegah banyak penyesalan.'},
+    ESFP:{nama:'Penghibur 🎉',tagline:'Jiwa segar yang membawa kegembiraan ke mana pun pergi',narasi:'Di mana ada kamu, di situ ada tawa dan semangat! Kamu adalah orang yang membuat suasana jadi lebih hidup hanya dengan kehadiranmu. Kamu suka berbagi kebahagiaan dan selalu ingin orang-orang di sekitarmu tersenyum.',kelebihan:['Energi positif yang sangat menular','Spontan dan menyenangkan untuk diajak berkegiatan','Kemampuan sosial yang luar biasa','Peka terhadap suasana dan kebutuhan orang sekitar'],kekurangan:['Sulit fokus pada hal-hal yang tidak menyenangkan','Bisa terlalu menghindari konflik atau masalah serius','Perlu belajar merencanakan lebih jauh ke depan'],potensi:'Artis, aktor, guru, pelatih olahraga, host acara, customer relations, pramugari. Kemampuanmu membuat orang merasa nyaman adalah bakat yang sangat berharga!',saran:'Sesekali duduk tenang dan pikirkan tujuan jangka panjangmu. Kesenangan hari ini penting, tapi investasi untuk masa depan juga tidak kalah pentingnya!'}
+  };
+
+  var desc=TIPE_DB[tp]||{nama:tp,tagline:'Kepribadian unik',narasi:'Kamu memiliki profil kepribadian yang unik.',kelebihan:['Unik dan autentik'],kekurangan:['Masih terus berkembang'],potensi:'Berbagai bidang yang sesuai minatmu.',saran:'Terus eksplorasi dirimu!'};
+
+  var h='';
+
+  // HEADER TIPE
+  h+='<div style="text-align:center;padding:16px 0 12px">';
+  h+='<div style="font-size:56px;font-weight:900;color:#9c27b0;letter-spacing:6px;text-shadow:0 0 30px rgba(156,39,176,.4)">'+tp+'</div>';
+  h+='<div style="font-size:16px;font-weight:700;margin-top:6px">'+desc.nama+'</div>';
+  h+='<div style="font-size:12px;opacity:.7;margin-top:3px;font-style:italic">'+desc.tagline+'</div>';
+  h+='</div>';
+
+  // 4 DIMENSI GRAFIK
+  var dims=[
+    {key:'EI',A:'Extravert (E)',B:'Introvert (I)',val:s.E,max:4,col:'#f0a500',aktif:s.E<=1.5?'E':'I',nar:s.E<=1.5?'Energimu datang dari berinteraksi dan keramaian sosial.':'Energimu datang dari ketenangan dan waktu refleksi.'},
+    {key:'SN',A:'Sensing (S)',B:'iNtuition (N)',val:s.S,max:4,col:'#9c27b0',aktif:s.S<=1.5?'S':'N',nar:s.S<=1.5?'Kamu memproses dunia melalui fakta dan pengalaman nyata.':'Kamu memproses dunia melalui pola, makna, dan kemungkinan.'},
+    {key:'TF',A:'Thinking (T)',B:'Feeling (F)',val:s.T,max:4,col:'#0070c0',aktif:s.T<=1.5?'T':'F',nar:s.T<=1.5?'Kamu mengambil keputusan berdasarkan logika dan analisis objektif.':'Kamu mengambil keputusan berdasarkan nilai dan dampak pada orang lain.'},
+    {key:'JP',A:'Judging (J)',B:'Perceiving (P)',val:s.J,max:4,col:'#00b050',aktif:s.J<=1.5?'J':'P',nar:s.J<=1.5?'Kamu suka hidup terencana, terstruktur, dan pasti.':'Kamu suka fleksibilitas, spontanitas, dan keterbukaan pada hal baru.'}
+  ];
+
+  h+='<div style="font-size:13px;font-weight:700;margin:12px 0 8px;color:rgba(255,255,255,.9);border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:4px">📊 Profil 4 Dimensi Kepribadianmu</div>';
+  dims.forEach(function(d){
+    var pct=Math.round((d.val/d.max)*100);
+    var isA=d.aktif===d.key.charAt(0);
+    h+='<div style="margin:8px 0">';
+    h+='<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">';
+    h+='<span style="font-weight:600;color:'+d.col+'">'+(isA?d.A:d.B)+'</span>';
+    h+='<span style="opacity:.65;font-size:11px">kecenderungan: '+(isA?d.A:d.B)+'</span></div>';
+    h+='<div style="background:rgba(255,255,255,.12);border-radius:8px;height:20px;overflow:hidden">';
+    h+='<div style="width:'+pct+'%;height:100%;background:'+d.col+';border-radius:8px"></div></div>';
+    h+='<div style="font-size:11px;color:rgba(255,255,255,.6);margin-top:3px;font-style:italic">'+d.nar+'</div>';
+    h+='</div>';
+  });
+
+  // NARASI LENGKAP
+  h+='<div style="font-size:13px;font-weight:700;margin:14px 0 8px;color:rgba(255,255,255,.9);border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:4px">🧠 Mengenal Tipe '+tp+'-mu Lebih Dalam</div>';
+  h+='<div style="background:rgba(156,39,176,.12);border:1px solid rgba(156,39,176,.3);border-radius:10px;padding:13px;margin-bottom:10px">';
+  h+='<p style="font-size:12px;line-height:1.7">'+desc.narasi+'</p></div>';
+
+  // KELEBIHAN & KEKURANGAN
+  h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">';
+  h+='<div style="background:rgba(0,200,100,.1);border:1px solid rgba(0,200,100,.3);border-radius:10px;padding:10px">';
+  h+='<div style="color:#00e676;font-size:12px;font-weight:700;margin-bottom:6px">✅ Kelebihan Tipe '+tp+'</div>';
+  desc.kelebihan.forEach(function(x){h+='<div style="font-size:11px;line-height:1.6;margin-bottom:3px">• '+x+'</div>';});
+  h+='</div>';
+  h+='<div style="background:rgba(255,100,100,.1);border:1px solid rgba(255,100,100,.3);border-radius:10px;padding:10px">';
+  h+='<div style="color:#ff8a80;font-size:12px;font-weight:700;margin-bottom:6px">⚠️ Area yang Perlu Dilatih</div>';
+  desc.kekurangan.forEach(function(x){h+='<div style="font-size:11px;line-height:1.6;margin-bottom:3px">• '+x+'</div>';});
+  h+='</div></div>';
+
+  // POTENSI
+  h+='<div style="background:rgba(240,165,0,.1);border:1px solid rgba(240,165,0,.3);border-radius:10px;padding:11px;margin-bottom:8px">';
+  h+='<div style="color:#f0a500;font-size:12px;font-weight:700;margin-bottom:5px">🚀 Potensi & Karir yang Cocok untuk Tipe '+tp+'</div>';
+  h+='<div style="font-size:12px;line-height:1.6">'+desc.potensi+'</div></div>';
+
+  // SARAN
+  h+='<div style="background:rgba(100,181,246,.1);border:1px solid rgba(100,181,246,.3);border-radius:10px;padding:11px;margin-bottom:10px">';
+  h+='<div style="color:#90caf9;font-size:12px;font-weight:700;margin-bottom:5px">💡 Tips Spesial untuk Tipe '+tp+'</div>';
+  h+='<div style="font-size:12px;line-height:1.6">'+desc.saran+'</div></div>';
+
+  // MOTIVASI
+  h+='<div style="background:linear-gradient(135deg,rgba(156,39,176,.18),rgba(103,58,183,.1));border:1px solid rgba(156,39,176,.4);border-radius:12px;padding:14px;text-align:center;margin-bottom:10px">';
+  h+='<div style="font-size:14px;font-weight:700;margin-bottom:6px">✨ Pesan untuk Tipe '+tp+'</div>';
+  h+='<p style="font-size:12px;line-height:1.6;font-style:italic">"Tipe kepribadianmu bukan penjara — itu adalah peta yang membantu kamu memahami kekuatanmu. Gunakan peta itu untuk menemukan jalanmu sendiri menuju versi terbaik dirimu!" — Myers & Briggs</p>';
+  h+='</div>';
+
+  // TENTANG MBTI
+  h+='<div style="background:rgba(255,255,255,.06);border-radius:10px;padding:11px;font-size:11px;line-height:1.6;color:rgba(255,255,255,.72)">';
+  h+='<strong style="color:rgba(255,255,255,.9)">📚 Tentang MBTI (Myers-Briggs, berdasarkan teori Jung)</strong><br>';
+  h+='MBTI dikembangkan oleh Isabel Myers dan Katharine Briggs berdasarkan teori psikolog Carl Jung. Ada 16 tipe kepribadian yang menggambarkan cara kamu mendapat energi, memproses informasi, mengambil keputusan, dan menjalani hidup. Ingat: MBTI adalah alat refleksi diri, bukan label permanen!';
+  h+='</div>';
+
+  return h;
+}
+
+
+var WB={mudah:['KUCING','BUKU','MEJA','POHON','BUNGA','BOLA','AWAN','ANGIN','BUAH','IKAN','KUDA','RUMAH','LAMPU','PINTU','KURSI'],sedang:['SEKOLAH','TEMAN','MERDEKA','PANTAI','BINTANG','GUNUNG','HARIMAU','JEMBATAN','PELANGI','SEMANGAT','BELAJAR','CAHAYA','SUNGAI','LANGIT','TANAMAN'],sulit:['PENDIDIKAN','KEJUJURAN','PERSAHABATAN','KEBERANIAN','KREATIVITAS','KEMERDEKAAN','PERJUANGAN','KEMANDIRIAN','PENGETAHUAN','KEPRIBADIAN','KEBIJAKSANAAN','LINGKUNGAN','PENGEMBANGAN','KESEIMBANGAN','KEPEMIMPINAN']};
+var WH={KUCING:'Hewan peliharaan yang suka mengeong',BUKU:'Tempat ilmu tersimpan',MEJA:'Furniture untuk belajar',POHON:'Penghasil oksigen',BUNGA:'Tanaman indah dan harum',BOLA:'Untuk bermain sepak bola',AWAN:'Di langit saat mendung',ANGIN:'Udara yang bergerak',BUAH:'Makanan sehat',IKAN:'Hewan air',KUDA:'Hewan untuk berkuda',RUMAH:'Tempat tinggal',LAMPU:'Sumber cahaya',PINTU:'Untuk masuk dan keluar',KURSI:'Tempat duduk',SEKOLAH:'Tempat belajar',TEMAN:'Sahabat kita',MERDEKA:'Bebas dari penjajahan',PANTAI:'Tepi laut berpasir',BINTANG:'Benda langit bersinar',GUNUNG:'Daratan tinggi',HARIMAU:'Kucing besar yang gagah',JEMBATAN:'Penghubung dua sisi sungai',PELANGI:'7 warna setelah hujan',SEMANGAT:'Rasa bergairah',BELAJAR:'Kegiatan mencari ilmu',CAHAYA:'Sinar yang menerangi',SUNGAI:'Aliran air',LANGIT:'Area biru di atas',TANAMAN:'Makhluk hidup dari tanah',PENDIDIKAN:'Proses belajar sepanjang hidup',KEJUJURAN:'Sifat tidak berbohong',PERSAHABATAN:'Hubungan antar sahabat',KEBERANIAN:'Sifat tidak takut',KREATIVITAS:'Kemampuan menciptakan hal baru',KEMERDEKAAN:'Kebebasan dari penjajahan',PERJUANGAN:'Usaha keras',KEMANDIRIAN:'Tidak bergantung pada orang lain',PENGETAHUAN:'Ilmu yang dimiliki',KEPRIBADIAN:'Watak dan karakter',KEBIJAKSANAAN:'Kemampuan bersikap bijak',LINGKUNGAN:'Alam sekitar',PENGEMBANGAN:'Proses berkembang',KESEIMBANGAN:'Kondisi yang seimbang',KEPEMIMPINAN:'Kemampuan memimpin'};
+var CN={'#e03030':'Merah','#00b050':'Hijau','#0070c0':'Biru','#f0a500':'Kuning','#9c27b0':'Ungu','#ff6b35':'Oranye'};
+var CK=Object.keys(CN);
+
+function rGames(){return '<button class="back" onclick="go(&quot;main&quot;)">← Beranda</button><div class="stitle">🎮 Permainan Edukatif</div><div class="ggrid"><div class="gc" onclick="go(&quot;word&quot;)"><div class="ico">🔤</div><h3>Tebak Kata</h3><p>Tebak kata Bahasa Indonesia, 3 tingkat kesulitan</p></div><div class="gc" onclick="go(&quot;color&quot;)"><div class="ico">🎨</div><h3>Tekan Cepat Warna</h3><p>Tekan warna yang disebutkan secepat mungkin!</p></div></div>';}
+function rWord(){
+  var g=S.gs;if(!g.wl)g.wl='mudah';if(!g.ws)g.ws=0;if(!g.wu)g.wu=[];if(!g.wc)nWord();
+  var w=g.wc||'',gu=g.wg||[],wr=g.wr||0,mx=6;
+  var disp=w.split('').map(function(l){return gu.indexOf(l)>=0?l:'_';}).join(' ');
+  var won=w.split('').every(function(l){return gu.indexOf(l)>=0;});
+  var lost=wr>=mx;
+  var hearts='';for(var i=0;i<mx;i++)hearts+='<span style="font-size:18px">'+(i<wr?'🖤':'❤️')+'</span>';
+  var ab='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  var keys=ab.map(function(l){var cls='kbtn'+(gu.indexOf(l)>=0?(w.indexOf(l)>=0?' kc':' kw'):'');var dis=(won||lost||gu.indexOf(l)>=0)?'disabled':'';return '<button class="'+cls+'" '+dis+' onclick="gLtr(\''+l+'\')">'+l+'</button>';}).join('');
+  var lvBtns=['mudah','sedang','sulit'].map(function(l){return '<button class="lvlb'+(g.wl===l?' act':'')+'" onclick="setLvl(\''+l+'\')">'+l.charAt(0).toUpperCase()+l.slice(1)+'</button>';}).join('');
+  return '<button class="back" onclick="go(&quot;games&quot;)">← Games</button>'+
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div class="stitle" style="margin-bottom:0">🔤 Tebak Kata</div><div style="font-size:14px;font-weight:700">⭐ '+g.ws+'</div></div>'+
+    '<div class="lvls">'+lvBtns+'</div>'+(g.wh?'<div style="text-align:center;font-size:12px;opacity:.68;margin-bottom:8px">💡 '+g.wh+'</div>':'')+
+    '<div class="wdisp">'+disp+'</div><div class="hrow">'+hearts+'</div>'+
+    (won?'<div class="sbox">🎉 Benar! Kata: <strong>'+w+'</strong><br><button class="sbtn" style="margin-top:7px" onclick="nWord()">Kata Berikutnya ▶</button></div>':'')+
+    (lost?'<div class="abox">😞 Gagal! Kata: <strong>'+w+'</strong><br><button class="sbtn" style="margin-top:7px" onclick="nWord()">Coba Lagi ▶</button></div>':'')+
+    (!won&&!lost?'<div class="krow">'+keys+'</div>':'');
+}
+function nWord(){var g=S.gs;var bk=WB[g.wl||'mudah'];var wu=g.wu||[];var av=bk.filter(function(w){return wu.indexOf(w)<0;});var pl=av.length>0?av:bk;if(av.length===0)g.wu=[];var w=pl[Math.floor(Math.random()*pl.length)];g.wc=w;g.wg=[];g.wr=0;g.wh=WH[w]||null;if(!g.wu)g.wu=[];g.wu.push(w);render();}
+function setLvl(l){S.gs.wl=l;S.gs.wc=null;nWord();}
+function gLtr(l){var g=S.gs;if(!g.wg)g.wg=[];if(g.wg.indexOf(l)>=0)return;g.wg.push(l);if(g.wc.indexOf(l)<0){g.wr=(g.wr||0)+1;}else{if(g.wc.split('').every(function(c){return g.wg.indexOf(c)>=0;})){var pts={mudah:5,sedang:10,sulit:20};g.ws=(g.ws||0)+(pts[g.wl]||5);}}render();}
+function rColor(){
+  var g=S.gs;if(!g.cs)g.cs=0;if(g.cl===undefined)g.cl=3;if(g.cl<=0)g.ca=false;if(!g.ct&&g.ca)nClr();
+  var tg=g.ct||null,tn=tg?CN[tg]:'?';
+  var hearts='';for(var i=0;i<3;i++)hearts+='<span style="font-size:18px">'+(i<(3-g.cl)?'🖤':'❤️')+'</span>';
+  var sh=CK.slice().sort(function(){return Math.random()-.5;});
+  var boxes=sh.map(function(c){return '<button class="cbox" style="background:'+c+'" onclick="pClr(\''+c+'\')">'+CN[c]+'</button>';}).join('');
+  return '<button class="back" onclick="go(&quot;games&quot;)">← Games</button>'+
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px"><div class="stitle" style="margin-bottom:0">🎨 Tekan Cepat Warna</div><div style="font-size:14px;font-weight:700">⭐ '+g.cs+'</div></div>'+
+    (g.cl<=0?'<div class="abox" style="text-align:center">😞 Game Over! Skor: <strong>'+g.cs+'</strong><br><button class="sbtn" style="margin-top:7px" onclick="rstClr()">Main Lagi ▶</button></div>':'')+
+    (g.cl>0&&!g.ca?'<div style="text-align:center;padding:16px 0"><p style="font-size:12px;opacity:.68;margin-bottom:12px">Tekan warna yang disebutkan secepat mungkin!</p><button class="sbtn" onclick="strtClr()" style="max-width:180px;margin:0 auto">Mulai ▶</button></div>':'')+
+    (g.ca?'<div class="hrow">'+hearts+'</div><div class="tdisp">Tekan: <span style="color:'+tg+'">'+tn+'</span></div><div class="cgrid">'+boxes+'</div>':'');
+}
+function nClr(){S.gs.ct=CK[Math.floor(Math.random()*CK.length)];}
+function strtClr(){S.gs.cs=0;S.gs.cl=3;S.gs.ca=true;nClr();render();}
+function rstClr(){S.gs.cs=0;S.gs.cl=3;S.gs.ca=false;S.gs.ct=null;render();}
+function pClr(c){var g=S.gs;if(c===g.ct){g.cs++;nClr();}else{g.cl=(g.cl||3)-1;if(g.cl<=0){g.ca=false;g.ct=null;}else nClr();}render();}
+
+window.onload=function(){render();};
+</script>
+</body>
+</html>
